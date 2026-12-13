@@ -147,7 +147,16 @@ const CONFIG = {
      Put an MP3 in assets/music/ and write its path, e.g. "../assets/music/song.mp3" */
   // "Sri Nilotpala Nayike", Muthuswami Dikshitar's kriti to Goddess Nilotpalamba (Parvati, Shiva's consort at Tiruvarur),
   // played on the veena by L. Ramakrishnan. CC0 public domain (Wikimedia Commons). Starts when the guest opens the card.
+  // Used only when `song` below is empty. To switch back to the veena, set song.youtubeId to "".
   music: "../assets/music/sri-nilotpala-nayike-veena.mp3",
+
+  /* ---------- Our song (played from YouTube, in a card under the names) ----------
+     youtubeId: the part after "watch?v=" in the YouTube link. Leave "" to hide the card. */
+  song: {
+    youtubeId: "aaALeJ8RNDA",
+    title: "Mangalyam",
+    artist: "Srinivas",
+  },
 
   /* ---------- Q + A (section hidden while empty) ---------- */
   faq: [
@@ -862,7 +871,37 @@ if (typeof document !== "undefined") {
     /* ----- Music: starts softly when the card is opened, button to pause ----- */
     const musicBtn = $("#musicBtn"), audio = $("#bgMusic");
     let startMusic = null;
-    if (C.music) {
+    const song = C.song && C.song.youtubeId ? C.song : null;
+    if (song) {
+      // The song plays from YouTube in a visible card. The round button plays and pauses it.
+      $("#song").hidden = false;
+      $("#songTitle").textContent = song.title || "Our Song";
+      $("#songArtist").textContent = song.artist || ""; if (!song.artist) $("#songArtist").hidden = true;
+      let yt = null, ytReady = false, wantPlay = false;
+      const setState = (playing) => {
+        musicBtn.classList.toggle("is-playing", playing);
+        musicBtn.setAttribute("aria-pressed", String(playing));
+        musicBtn.setAttribute("aria-label", playing ? "Pause our song" : "Play our song");
+      };
+      musicBtn.hidden = false;
+      window.onYouTubeIframeAPIReady = () => {
+        yt = new YT.Player("ytPlayer", {
+          videoId: song.youtubeId,
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+          events: {
+            onReady: () => { ytReady = true; if (wantPlay) yt.playVideo(); },
+            onStateChange: (e) => setState(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING),
+          },
+        });
+      };
+      const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+      startMusic = () => { wantPlay = true; if (ytReady) yt.playVideo(); };
+      musicBtn.addEventListener("click", () => {
+        if (!ytReady) { $("#song").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        if (yt.getPlayerState() === YT.PlayerState.PLAYING) yt.pauseVideo();
+        else { yt.playVideo(); setTimeout(() => { if (yt.getPlayerState() !== YT.PlayerState.PLAYING) $("#song").scrollIntoView({ behavior: "smooth", block: "center" }); }, 1200); }
+      });
+    } else if (C.music) {
       audio.src = C.music; musicBtn.hidden = false;
       const setState = (playing) => {
         musicBtn.classList.toggle("is-playing", playing);

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="is-locked">
   <noscript><p class="noscript">Please turn on JavaScript to view this invitation.</p></noscript>
@@ -178,6 +178,16 @@
       </div>
     </header>
 
+    <!-- ===== Our song (YouTube) ===== -->
+    <section class="section song reveal" id="song" aria-labelledby="songTitle" hidden>
+      <p class="eyebrow">The song in our hearts</p>
+      <h2 class="section__title song__title" id="songTitle">Our Song</h2>
+      <p class="song__artist" id="songArtist"></p>
+      <div class="strip" aria-hidden="true"></div>
+      <div class="song__frame"><div class="song__player"><div id="ytPlayer"></div></div></div>
+      <p class="song__note">Press play and keep scrolling. The music continues while you read.</p>
+    </section>
+
     <!-- ===== 3. COUNTDOWN ===== -->
     <section class="band band--shiva reveal" id="countdown" aria-labelledby="cd-title">
       <p class="eyebrow">Counting the moments</p>
@@ -261,7 +271,7 @@
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next">&#8250;</button>
   </div>
 
-  <script src="vendor/qrcode.js?v=8"></script>
-  <script src="script.js?v=8"></script>
+  <script src="vendor/qrcode.js?v=9"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
