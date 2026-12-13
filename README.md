@@ -11,7 +11,7 @@ The site is plain HTML, CSS and JavaScript, with no build step, hosted free on G
 | `index.html` | Page structure and the WhatsApp/social sharing preview |
 | `style.css` | Look and animations |
 | `script.js` | **All your details**, in the `CONFIG` block at the top |
-| `assets/` | Card ornaments, the printed card, preview image, favicon |
+| `assets/` | Photos, music, preview image, favicon |
 | `tests/` | Automatic checks for the countdown and calendar links |
 
 ---
@@ -41,15 +41,19 @@ You can do everything in the browser. You don't need to install anything.
 - **Hashtag:** `hashtag: "#AravindWedsPriya"`
 - **Hide home addresses:** `showHomeAddresses: false`
 
-**Add photos:**
+**Add your engagement photos:**
 
-1. Open the `assets` folder.
-2. Click **Add file** and then **Create new file**.
-3. Type `photos/readme.txt` as the name, add any text, and commit. This creates the folder.
-4. Open `assets/photos`.
-5. Click **Add file** and then **Upload files**. Upload your JPGs: about 1600 px wide, under 400 KB each. You can shrink them free at https://squoosh.app.
-6. Add them in `CONFIG.photos`:
+1. In the repository, click **Add file** and then **Upload files**.
+2. Drag your photos in. Large phone photos are fine.
+3. Before you click **Commit changes**, type `assets/photos/` at the start of each file name so the photos go into that folder. You can also first create the folder: click **Add file**, then **Create new file**, type `assets/photos/readme.txt`, and commit.
+4. List the photos in `CONFIG.photos` in `script.js`:
    `{ src: "assets/photos/01.jpg", alt: "Engagement day" },`
+5. For the arched photo in "Our Story", set `storyPhoto: "assets/photos/01.jpg"`.
+
+If you want, Claude can shrink the photos for fast loading and fill in CONFIG for you.
+
+**Add questions and answers:** in `faq: [ ]`, add
+`{ q: "Is there parking?", a: "Yes, at the venue." },`
 
 **Add music:**
 

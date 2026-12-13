@@ -48,7 +48,9 @@ const CONFIG = {
   hosts: "Mr. M. Ramesh & Mrs. R. Saraswathi",
   inviteText: "We cordially invite you, along with your family and friends, to grace the auspicious occasion of our beloved elder son's wedding with your gracious presence and blessings.",
   compliments: "R. Malathi & R. Karthick",
-  closingLine: "Your presence and blessings will make our day complete.",
+  closingLine: "May this lamp keep glowing in our home, lit by your blessings.",
+  heroLine: "With the blessings of our elders, we invite you to celebrate the wedding of",
+  heroPlace: "Thursday · Padmavathi Kalyana Mantapa · Bengaluru",
   hashtag: "",                           // e.g. "#AravindWedsPriya"  (leave "" to hide)
 
   /* ---------- Main wedding moment (used by the countdown) ---------- */
@@ -72,7 +74,10 @@ const CONFIG = {
     {
       name: "Reception",
       localName: "ಆರತಕ್ಷತೆ",
-      icon: "assets/img/chairs.png",
+      chapter: "Chapter One · The Evening",
+      line: "As the lamps are lit, come share an evening of music, food and laughter with us.",
+      sky: "night",                        // night or dawn: the sky behind this event
+      icon: "moon",                        // moon or sun
       start: "2027-02-10T19:00:00+05:30",
       end: "2027-02-10T22:00:00+05:30",   // end time is not on the card: used only for calendars
       timeText: "7:00 p.m. onwards",
@@ -83,7 +88,10 @@ const CONFIG = {
     {
       name: "Muhurtham",
       localName: "ಮುಹೂರ್ತ",
-      icon: "assets/img/couple.png",
+      chapter: "Chapter Two · The Dawn",
+      line: "At first light, in the auspicious Kumba lagna, two families become one.",
+      sky: "dawn",
+      icon: "sun",
       start: "2027-02-11T07:30:00+05:30",
       end: "2027-02-11T09:00:00+05:30",
       timeText: "7:30 a.m. to 9:00 a.m.",
@@ -92,6 +100,9 @@ const CONFIG = {
       note: "Lagna: Kumba",
     },
   ],
+
+  /* Shown between the night and dawn chapters */
+  interlude: "…and as the night gives way to dawn",
 
   /* ---------- RSVP (no backend) ----------
      googleForm: full link to your Google Form, or ""
@@ -114,6 +125,9 @@ const CONFIG = {
     // { date: "September 2026", title: "Engagement", text: "A short line about the day." },
   ],
 
+  /* ---------- Featured photo shown in "Our Story" (leave "" to hide) ---------- */
+  storyPhoto: "",                        // e.g. "assets/photos/engagement-01.jpg"
+
   /* ---------- Photos (section hidden while empty) ----------
      Put the files in assets/photos/ (JPG, about 1600px wide, under 400 KB each). */
   photos: [
@@ -124,31 +138,9 @@ const CONFIG = {
      Put an MP3 in assets/music/ and write its path, e.g. "assets/music/song.mp3" */
   music: "",
 
-  /* ---------- Printed card image (shown in the lightbox) ---------- */
-  cardImage: "assets/img/invitation-card.jpg",
-
-  /* ---------- Kannada invitation, as printed on the card ----------
-     Each line is one paragraph. Lines starting with "##" are shown as names/headings. */
-  kannada: [
-    "॥ ಶ್ರೀ ಮುರುಗನ್ ತುಣೈ ॥",
-    "## ಶ್ರೀಮತಿ ಆರ್. ಸರಸ್ವತಿ ಮತ್ತು ಶ್ರೀ ಎಂ. ರಮೇಶ್",
-    "ನಂ. 113, ಜೆ.ಆರ್. ಗ್ರೀನ್ ಪಾರ್ಕ್ ಲೇಔಟ್, ಆನೇಕಲ್ ಮುಖ್ಯರಸ್ತೆ, ಚಂದಾಪುರ, ಬೆಂಗಳೂರು.",
-    "ಇವರು ಮಾಡುವ ವಿಜ್ಞಾಪನೆಗಳು",
-    "ಸ್ವಸ್ತಿಶ್ರೀ ವಿಜಯಾಭ್ಯುದಯ ಶಾಲಿವಾಹನ ಶಕ ವರ್ಷಂಗಳು 1948ಕ್ಕೆ ಸರಿಯಾಗಿ ಶ್ರೀ ಪರಾಭವನಾಮ ಸಂವತ್ಸರದ ತಾ॥ 11-02-2027ನೇ ಗುರುವಾರ ಈ ಶುಭದಿನ ಬೆಳಗ್ಗೆ 7-30 ರಿಂದ 9-00 ಗಂಟೆಯೊಳಗೆ ಸಲ್ಲುವ ಶುಭ ಕುಂಭ ಲಗ್ನದಲ್ಲಿ ನಮ್ಮ ಜ್ಯೇಷ್ಠ ಪುತ್ರ",
-    "## ಚಿ॥ ರಾ॥ ಅರವಿಂದ್ ರಾಜ್ ಆರ್. B.C.A",
-    "(Senior Analyst, Senoko Energy, Singapore)",
-    "(ಶ್ರೀಮತಿ ಕುಪ್ಪಮ್ಮಾಳ್ ಮತ್ತು ಲೇಟ್ ಶ್ರೀ ಎನ್. ಮಣಿ ಹಾಗೂ ಶ್ರೀಮತಿ ಗಾಂಧಿಮತಿಯಮ್ಮಾಳ್ ಮತ್ತು ಲೇಟ್ ಶ್ರೀ ಎಂ.ಆರ್. ಬಾಲಕೃಷ್ಣನ್ ಇವರುಗಳ ಮೊಮ್ಮಗ)",
-    "## ಚಿ॥ ಸೌ॥ ಪ್ರಿಯಾ ಟಿ. B.E.",
-    "(ಶ್ರೀಮತಿ ಕವಿತ ಟಿ. ಮತ್ತು ಶ್ರೀ ತ್ಯಾಗರಾಜ್ ಎನ್. ಇವರ ಪುತ್ರಿ)",
-    "ನಂ. 310, ಬಿ.ಟಿ.ಎಂ. 6ನೇ ಸ್ಟೇಜ್, 1ನೇ ಬ್ಲಾಕ್, ಬಿ.ಡಿ.ಎ. ಲೇಔಟ್, ಅರಕೆರೆ, ಬೆಂಗಳೂರು.",
-    "ಇವರ ವಿವಾಹ ಮಹೋತ್ಸವವನ್ನು “ಪದ್ಮಾವತಿ ಕಲ್ಯಾಣ ಮಂಟಪ”, ರಾಜರಾಜೇಶ್ವರಿ ನಗರ, ಮೈಸೂರು ರಸ್ತೆ, ಬೆಂಗಳೂರು. ಇಲ್ಲಿ ನೆರವೇರಿಸಲು ಗುರುಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿರುವುದರಿಂದ ತಾವುಗಳು ಸಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ ವಧೂ-ವರರನ್ನು ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ಕೋರುವ,",
-    "ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು,",
-    "## ಶ್ರೀಮತಿ ಆರ್. ಸರಸ್ವತಿ ಮತ್ತು ಶ್ರೀ ಎಂ. ರಮೇಶ್",
-    "ಆರತಕ್ಷತೆ: 10-02-2027, ಬುಧವಾರ, ಸಂಜೆ 8-00 ರಿಂದ",
-    "ಲಗ್ನ: ಕುಂಭ",
-    "ಮುಹೂರ್ತ: 11-02-2027, ಗುರುವಾರ, ಬೆಳಗ್ಗೆ 7-30 ರಿಂದ 9-00 ಗಂಟೆ",
-    "ತಮ್ಮ ಸುಖಾಗಮನವನ್ನು ಬಯಸುವವರು:",
-    "## ಆರ್. ಮಾಲತಿ ಮತ್ತು ಆರ್. ಕಾರ್ತಿಕ್",
+  /* ---------- Q + A (section hidden while empty) ---------- */
+  faq: [
+    // { q: "Is there parking at the venue?", a: "Yes, ..." },
   ],
 };
 
@@ -281,6 +273,7 @@ if (typeof document !== "undefined") {
     const C = CONFIG;
     const $ = (sel, root) => (root || document).querySelector(sel);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SVGNS = "http://www.w3.org/2000/svg";
 
     // For testing only: add ?now=2027-02-12T00:00:00%2B05:30 to the address to pretend it is another moment.
     const nowParam = new URLSearchParams(location.search).get("now");
@@ -299,28 +292,24 @@ if (typeof document !== "undefined") {
       return node;
     }
 
-    /* ----- Fill simple text slots ----- */
-    const mainVenue = venueById(C, C.events.length ? C.events[C.events.length - 1].venueId : "");
+    /* ----- Simple text slots ----- */
+    const dateOpts = { day: "numeric", month: "long", year: "numeric" };
     const binds = {
       blessingLine: C.blessing ? "॥ " + C.blessing + " ॥" : "",
       couplePair: C.groom.firstName + " & " + C.bride.firstName,
       initials: C.initials,
-      shortDate: formatInZone(C.weddingStart, C.timeZone, { day: "numeric", month: "long", year: "numeric" }),
-      longDate: "On " + formatInZone(C.weddingStart, C.timeZone, { weekday: "long" }) + ", " +
-        formatInZone(C.weddingStart, C.timeZone, { day: "numeric", month: "long", year: "numeric" }),
-      mainVenueLine: mainVenue ? "at “" + mainVenue.name + "”, Bengaluru" : "",
+      dotDate: formatInZone(C.weddingStart, C.timeZone, { day: "2-digit" }) + " · " +
+        formatInZone(C.weddingStart, C.timeZone, { month: "2-digit" }) + " · " +
+        formatInZone(C.weddingStart, C.timeZone, { year: "numeric" }),
+      heroLine: C.heroLine,
+      heroPlace: C.heroPlace,
       hostsLine: C.hosts,
-      hostsName: C.hosts,
       inviteText: C.inviteText,
       closingLine: C.closingLine,
       hashtag: C.hashtag,
       compliments: C.compliments,
-      "groom.honorific": C.groom.honorific,
-      "groom.displayName": C.groom.displayName,
-      "groom.degree": C.groom.degree ? ", " + C.groom.degree : "",
-      "bride.honorific": C.bride.honorific,
-      "bride.displayName": C.bride.displayName,
-      "bride.degree": C.bride.degree ? ", " + C.bride.degree : "",
+      "groom.firstName": C.groom.firstName,
+      "bride.firstName": C.bride.firstName,
     };
     document.querySelectorAll("[data-bind]").forEach((node) => {
       const value = binds[node.getAttribute("data-bind")];
@@ -328,11 +317,128 @@ if (typeof document !== "undefined") {
       else node.hidden = true;
     });
 
+    /* ----- Kolam dividers: a chain of loops around dots that draws itself ----- */
+    function kolamSvg() {
+      const svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("viewBox", "0 0 260 40");
+      let top = "M10 20", bottom = "M10 20";
+      for (let i = 0; i < 6; i++) {
+        const x0 = 10 + i * 40, up = i % 2 === 0;
+        top += ` Q${x0 + 20} ${up ? -4 : 44} ${x0 + 40} 20`;
+        bottom += ` Q${x0 + 20} ${up ? 44 : -4} ${x0 + 40} 20`;
+      }
+      [top, bottom].forEach((d) => {
+        const path = document.createElementNS(SVGNS, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("pathLength", "1");
+        path.setAttribute("class", "kolam__line");
+        svg.appendChild(path);
+      });
+      for (let i = 0; i < 6; i++) {
+        const dot = document.createElementNS(SVGNS, "circle");
+        dot.setAttribute("cx", 30 + i * 40); dot.setAttribute("cy", 20); dot.setAttribute("r", 2.6);
+        dot.setAttribute("class", "kolam__dot");
+        dot.style.setProperty("--d", i * 0.12 + "s");
+        svg.appendChild(dot);
+      }
+      [4, 256].forEach((cx) => {
+        const end = document.createElementNS(SVGNS, "circle");
+        end.setAttribute("cx", cx); end.setAttribute("cy", 20); end.setAttribute("r", 3);
+        end.setAttribute("class", "kolam__dot");
+        svg.appendChild(end);
+      });
+      return svg;
+    }
+
+    /* ----- Marigold garlands hanging over the hero ----- */
+    function buildGarlands() {
+      const box = $("#garlands");
+      const count = window.innerWidth < 600 ? 9 : window.innerWidth < 1000 ? 13 : 19;
+      for (let i = 0; i < count; i++) {
+        const edge = Math.abs(i - (count - 1) / 2) / ((count - 1) / 2);   // 0 in the middle, 1 at the edges
+        const flowers = Math.round((window.innerWidth < 600 ? 3 : 4) + edge * (window.innerWidth < 600 ? 4 : 7) + Math.random() * 2);
+        const str = el("div", { class: "garland" + (i % 2 ? " garland--yellow" : "") });
+        str.style.setProperty("--dur", 4 + Math.random() * 3 + "s");
+        str.style.setProperty("--delay", -Math.random() * 5 + "s");
+        for (let f = 0; f < flowers; f++) str.appendChild(el("span", { class: "garland__flower" }));
+        str.appendChild(el("span", { class: "garland__leaf" }));
+        box.appendChild(str);
+      }
+    }
+
+    /* ----- Stars ----- */
+    function makeStars(box, n) {
+      for (let i = 0; i < n; i++) {
+        const s = el("span", { class: "star" });
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.setProperty("--s", (Math.random() * 1.8 + 0.6).toFixed(1) + "px");
+        s.style.setProperty("--tw", 2 + Math.random() * 4 + "s");
+        s.style.setProperty("--td", -Math.random() * 6 + "s");
+        box.appendChild(s);
+      }
+    }
+    makeStars($("#openerStars"), 70);
+    makeStars($("#skyStars"), window.innerWidth < 600 ? 60 : 110);
+
+    /* ----- Event chapters ----- */
+    const chapters = $("#chapters");
+    const iconSvg = {
+      moon: '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="moonG" cx=".4" cy=".4"><stop offset="0" stop-color="#FFF8E1"/><stop offset="1" stop-color="#E9C97A"/></radialGradient></defs><path d="M40 6a26 26 0 1 0 18 40A22 22 0 0 1 40 6z" fill="url(#moonG)"/></svg>',
+      sun: '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="sunG"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".6" stop-color="#FFB43C"/><stop offset="1" stop-color="#F07A1A"/></radialGradient></defs><g stroke="#F6A532" stroke-width="2.4" stroke-linecap="round"><path d="M32 3v8M32 53v8M3 32h8M53 32h8M11.5 11.5l5.6 5.6M46.9 46.9l5.6 5.6M11.5 52.5l5.6-5.6M46.9 17.1l5.6-5.6"/></g><circle cx="32" cy="32" r="15" fill="url(#sunG)"/></svg>',
+    };
+    let interludeShown = false;
+    C.events.forEach((ev) => {
+      const venue = venueById(C, ev.venueId);
+      const sky = ev.sky === "dawn" ? "dawn" : "night";
+      if (sky === "dawn" && !interludeShown && C.interlude) {
+        interludeShown = true;
+        chapters.appendChild(el("section", { class: "interlude theme-dawn reveal", "data-sky": "dawn", "aria-hidden": "true" }, [
+          el("p", { class: "interlude__text", text: C.interlude }),
+        ]));
+      }
+      const dateText = formatInZone(ev.start, C.timeZone, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const icsBtn = el("button", { class: "btn btn--ghost btn--small", type: "button", text: "Apple / Outlook" });
+      icsBtn.addEventListener("click", () => {
+        const blob = new Blob([buildIcs(C, ev, Date.now())], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: ev.name.toLowerCase().replace(/\W+/g, "-") + "-aravind-priya.ics" });
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      });
+      const icon = el("div", { class: "chapter__icon chapter__icon--" + (ev.icon || "moon") });
+      icon.innerHTML = iconSvg[ev.icon] || iconSvg.moon;
+      const headingId = "ev-" + ev.name.toLowerCase().replace(/\W+/g, "-");
+      chapters.appendChild(el("section", { class: "section chapter theme-" + sky + " reveal", "data-sky": sky, "aria-labelledby": headingId }, [
+        icon,
+        ev.chapter ? el("p", { class: "eyebrow", text: ev.chapter }) : null,
+        el("h2", { class: "chapter__name", id: headingId, text: ev.name }),
+        ev.localName ? el("p", { class: "chapter__local", lang: "kn", text: ev.localName }) : null,
+        ev.line ? el("p", { class: "chapter__line", text: ev.line }) : null,
+        el("div", { class: "chapter__card" }, [
+          el("dl", { class: "chapter__facts" }, [
+            el("div", {}, [el("dt", { text: "Date" }), el("dd", { text: dateText })]),
+            el("div", {}, [el("dt", { text: "Time" }), el("dd", { text: ev.timeText + " (IST)" })]),
+            ev.note ? el("div", {}, [el("dt", { text: "Lagna" }), el("dd", { text: ev.note.replace(/^Lagna:\s*/i, "") })]) : null,
+            el("div", {}, [el("dt", { text: "Venue" }), el("dd", {}, [venue.name, el("br"), el("small", { text: venue.address })])]),
+            ev.dressCode ? el("div", {}, [el("dt", { text: "Dress code" }), el("dd", { text: ev.dressCode })]) : null,
+          ]),
+          el("p", { class: "chapter__add", text: "Add to your calendar" }),
+          el("div", { class: "btn-row btn-row--tight" }, [
+            el("a", { class: "btn btn--small", href: googleCalendarUrl(C, ev), target: "_blank", rel: "noopener", text: "Google Calendar" }),
+            icsBtn,
+          ]),
+        ]),
+      ]));
+    });
+
     /* ----- Families ----- */
     const families = $("#familiesList");
-    [C.groom, C.bride].forEach((p) => {
+    [{ p: C.groom, side: "The Groom" }, { p: C.bride, side: "The Bride" }].forEach(({ p, side }) => {
       families.appendChild(el("article", { class: "family" }, [
-        el("h3", { class: "family__name", text: p.honorific + " " + p.displayName + (p.degree ? ", " + p.degree : "") }),
+        el("p", { class: "family__side", text: side }),
+        el("h3", { class: "family__name", text: p.displayName }),
+        el("p", { class: "family__meta", text: [p.honorific, p.degree].filter(Boolean).join(" · ") }),
         p.profession ? el("p", { class: "family__role", text: p.profession }) : null,
         p.parents ? el("p", { class: "family__parents", text: p.parents }) : null,
         p.grandparents ? el("p", { class: "family__grand", text: p.grandparents }) : null,
@@ -340,53 +446,18 @@ if (typeof document !== "undefined") {
       ]));
     });
 
-    /* ----- Events ----- */
-    const eventsList = $("#eventsList");
-    C.events.forEach((ev) => {
-      const venue = venueById(C, ev.venueId);
-      const dateText = formatInZone(ev.start, C.timeZone, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      const icsBtn = el("button", { class: "btn btn--ghost btn--small", type: "button", text: "Apple / Outlook (.ics)" });
-      icsBtn.addEventListener("click", () => {
-        const blob = new Blob([buildIcs(C, ev, Date.now())], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = el("a", { href: url, download: ev.name.toLowerCase().replace(/\W+/g, "-") + "-" + C.groom.firstName.split(" ")[0].toLowerCase() + "-" + C.bride.firstName.toLowerCase() + ".ics" });
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-      });
-      eventsList.appendChild(el("article", { class: "event" }, [
-        ev.icon ? el("img", { class: "event__icon", src: ev.icon, alt: "", loading: "lazy", width: "112", height: "92" }) : null,
-        el("h3", { class: "event__name", text: ev.name }),
-        ev.localName ? el("p", { class: "event__local", lang: "kn", text: ev.localName }) : null,
-        el("p", { class: "event__date", text: dateText }),
-        el("p", { class: "event__time", text: ev.timeText }),
-        ev.note ? el("p", { class: "event__note", text: ev.note }) : null,
-        el("p", { class: "event__venue" }, [el("strong", { text: venue.name }), el("br"), venue.address]),
-        ev.dressCode ? el("p", { class: "event__dress" }, [el("span", { text: "Dress code: " }), ev.dressCode]) : null,
-        el("div", { class: "event__actions" }, [
-          el("a", { class: "btn btn--small", href: googleCalendarUrl(C, ev), target: "_blank", rel: "noopener", text: "Google Calendar" }),
-          icsBtn,
-        ]),
-      ]));
-    });
-
     /* ----- Venues + maps ----- */
-    const venuesList = $("#venuesList");
     C.venues.forEach((v) => {
-      const mapWrap = el("div", { class: "map" }, [
-        el("iframe", {
-          title: "Map showing " + v.name,
-          src: "https://maps.google.com/maps?q=" + encodeURIComponent(mapsQuery(v)) + "&z=15&output=embed",
-          loading: "lazy",
-          referrerpolicy: "no-referrer-when-downgrade",
-          allowfullscreen: true,
-        }),
-      ]);
-      venuesList.appendChild(el("article", { class: "venue" }, [
+      $("#venuesList").appendChild(el("article", { class: "venue" }, [
         el("h3", { class: "venue__name", text: v.name }),
         el("p", { class: "venue__address", text: v.address }),
-        mapWrap,
+        el("div", { class: "map" }, [
+          el("iframe", {
+            title: "Map showing " + v.name,
+            src: "https://maps.google.com/maps?q=" + encodeURIComponent(mapsQuery(v)) + "&z=15&output=embed",
+            loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", allowfullscreen: true,
+          }),
+        ]),
         el("a", { class: "btn btn--big", href: directionsUrl(v), target: "_blank", rel: "noopener" }, [
           el("span", { "aria-hidden": "true", text: "➤ " }), "Get Directions",
         ]),
@@ -394,6 +465,13 @@ if (typeof document !== "undefined") {
     });
 
     /* ----- Story ----- */
+    if (C.storyPhoto) {
+      $("#story").hidden = false;
+      $("#storyPhoto").hidden = false;
+      const img = $("#storyPhoto img");
+      img.src = C.storyPhoto;
+      img.alt = C.groom.firstName + " and " + C.bride.firstName;
+    }
     if (C.story.length) {
       $("#story").hidden = false;
       C.story.forEach((s) => $("#storyList").appendChild(el("li", { class: "timeline__item" }, [
@@ -403,41 +481,30 @@ if (typeof document !== "undefined") {
       ])));
     }
 
-    /* ----- Gallery + lightbox ----- */
+    /* ----- Lightbox ----- */
     const lightboxItems = [];
-    let lbIndex = 0;
+    let lbIndex = 0, lastFocus = null;
     const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCaption");
-    let lastFocus = null;
-
+    function renderLightbox() {
+      const item = lightboxItems[lbIndex];
+      lbImg.src = item.src; lbImg.alt = item.alt || ""; lbCap.textContent = item.caption || "";
+    }
     function showLightbox(items, index) {
-      lightboxItems.length = 0;
-      items.forEach((i) => lightboxItems.push(i));
+      lightboxItems.length = 0; items.forEach((i) => lightboxItems.push(i));
       lbIndex = index;
-      const many = lightboxItems.length > 1;
-      $("#lbPrev").hidden = !many;
-      $("#lbNext").hidden = !many;
+      $("#lbPrev").hidden = $("#lbNext").hidden = lightboxItems.length < 2;
       renderLightbox();
       lastFocus = document.activeElement;
       lb.hidden = false;
       document.body.classList.add("is-locked");
       $("#lbClose").focus();
     }
-    function renderLightbox() {
-      const item = lightboxItems[lbIndex];
-      lbImg.src = item.src;
-      lbImg.alt = item.alt || "";
-      lbCap.textContent = item.caption || "";
-    }
     function closeLightbox() {
-      lb.hidden = true;
-      lbImg.src = "data:,";
+      lb.hidden = true; lbImg.src = "data:,";
       document.body.classList.remove("is-locked");
       if (lastFocus) lastFocus.focus();
     }
-    function stepLightbox(d) {
-      lbIndex = (lbIndex + d + lightboxItems.length) % lightboxItems.length;
-      renderLightbox();
-    }
+    function stepLightbox(d) { lbIndex = (lbIndex + d + lightboxItems.length) % lightboxItems.length; renderLightbox(); }
     $("#lbClose").addEventListener("click", closeLightbox);
     $("#lbPrev").addEventListener("click", () => stepLightbox(-1));
     $("#lbNext").addEventListener("click", () => stepLightbox(1));
@@ -459,27 +526,22 @@ if (typeof document !== "undefined") {
 
     if (C.photos.length) {
       $("#gallery").hidden = false;
-      const grid = $("#galleryGrid");
       C.photos.forEach((p, i) => {
         const btn = el("button", { class: "gallery__item", type: "button", "aria-label": "Open photo: " + (p.alt || i + 1) }, [
           el("img", { src: p.src, alt: p.alt || "", loading: "lazy", decoding: "async" }),
         ]);
         btn.addEventListener("click", () => showLightbox(C.photos.map((x) => ({ src: x.src, alt: x.alt, caption: x.alt })), i));
-        grid.appendChild(btn);
+        $("#galleryGrid").appendChild(btn);
       });
     }
 
-    /* ----- Kannada card text ----- */
-    const kn = $("#kannadaCard");
-    C.kannada.forEach((line) => {
-      if (line.startsWith("## ")) kn.appendChild(el("p", { class: "kn-card__name", text: line.slice(3) }));
-      else kn.appendChild(el("p", { text: line }));
-    });
-    if (C.cardImage) {
-      $("#viewCardBtn").addEventListener("click", () =>
-        showLightbox([{ src: C.cardImage, alt: "Printed wedding invitation card in English and Kannada", caption: "" }], 0));
-    } else {
-      $("#viewCardBtn").hidden = true;
+    /* ----- Q + A ----- */
+    if (C.faq.length) {
+      $("#faq").hidden = false;
+      C.faq.forEach((item) => $("#faqList").appendChild(el("details", { class: "faq__item" }, [
+        el("summary", { text: item.q }),
+        el("p", { text: item.a }),
+      ])));
     }
 
     /* ----- RSVP ----- */
@@ -506,7 +568,7 @@ if (typeof document !== "undefined") {
           el("h3", { class: "contact__name", text: c.name }),
           c.role ? el("p", { class: "contact__role", text: c.role }) : null,
           el("p", { class: "contact__phone", text: c.phone }),
-          el("div", { class: "btn-row" }, [
+          el("div", { class: "btn-row btn-row--tight" }, [
             el("a", { class: "btn btn--small", href: "tel:" + digits, text: "Call" }),
             c.whatsapp !== false ? el("a", {
               class: "btn btn--small btn--whatsapp", href: "https://wa.me/" + digits.replace(/\D/g, ""),
@@ -517,14 +579,26 @@ if (typeof document !== "undefined") {
       });
     }
 
+    /* ----- Footer lamp: a copy of the hero lamp ----- */
+    const heroLamp = $("#lamp");
+    if (heroLamp) {
+      const copy = heroLamp.cloneNode(true);
+      copy.removeAttribute("id"); copy.removeAttribute("role"); copy.removeAttribute("aria-label");
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // gradients are shared with the hero lamp
+      copy.classList.add("is-lit");
+      $("#footerLamp").appendChild(el("span", { class: "lamp-glow" }));
+      $("#footerLamp").appendChild(copy);
+    }
+
+    document.querySelectorAll(".kolam").forEach((k) => k.appendChild(kolamSvg()));
+
     /* ----- Countdown ----- */
     const target = Date.parse(C.weddingStart);
     const pad = (n) => String(n).padStart(2, "0");
     $("#countdownWhen").textContent =
       formatInZone(C.weddingStart, C.timeZone, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
       " · " + formatInZone(C.weddingStart, C.timeZone, { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase() + " India time";
-
-    // If the guest is in another time zone (for example Singapore), show the moment in their time too.
     try {
       const guestZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const offsetName = (zone) => new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" })
@@ -543,7 +617,7 @@ if (typeof document !== "undefined") {
       if (t.done) {
         $("#countdownBoxes").hidden = true;
         $("#countdownDone").hidden = false;
-        $("#cd-title").textContent = "Two hearts, one journey";
+        $("#cd-title").textContent = "Two hearts, one lamp, one home";
         if (timer) clearInterval(timer);
         return;
       }
@@ -557,7 +631,7 @@ if (typeof document !== "undefined") {
 
     /* ----- Music ----- */
     const musicBtn = $("#musicBtn"), audio = $("#bgMusic");
-    let musicWanted = false;
+    let startMusic = null;
     if (C.music) {
       audio.src = C.music;
       musicBtn.hidden = false;
@@ -570,29 +644,19 @@ if (typeof document !== "undefined") {
         if (audio.paused) audio.play().then(() => setState(true)).catch(() => setState(false));
         else { audio.pause(); setState(false); }
       });
-      musicWanted = () => audio.play().then(() => setState(true)).catch(() => setState(false));
+      startMusic = () => audio.play().then(() => setState(true)).catch(() => setState(false));
     }
 
-    /* ----- Falling petals ----- */
-    function startPetals() {
-      if (reduceMotion) return;
-      const box = $("#petals");
-      const count = window.innerWidth < 600 ? 10 : 16;
-      for (let i = 0; i < count; i++) {
-        const p = el("span", { class: "petal" });
-        const size = 9 + Math.random() * 10;
-        p.style.setProperty("--x", Math.random() * 100 + "vw");
-        p.style.setProperty("--size", size + "px");
-        p.style.setProperty("--dur", 11 + Math.random() * 10 + "s");
-        p.style.setProperty("--delay", -Math.random() * 20 + "s");
-        p.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
-        p.style.setProperty("--spin", (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360) + "deg");
-        p.style.setProperty("--hue", Math.random() > 0.35 ? "var(--petal-pink)" : "var(--petal-white)");
-        box.appendChild(p);
-      }
+    /* ----- Sky: follows the section in the middle of the screen ----- */
+    function setSky(sky) { if (document.body.dataset.sky !== sky) document.body.dataset.sky = sky; }
+    if ("IntersectionObserver" in window) {
+      const skyIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setSky(e.target.dataset.sky); });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      document.querySelectorAll("[data-sky]:not(body)").forEach((s) => skyIo.observe(s));
     }
 
-    /* ----- Reveal sections on scroll ----- */
+    /* ----- Reveal on scroll ----- */
     const reveals = document.querySelectorAll(".reveal");
     if (reduceMotion || !("IntersectionObserver" in window)) {
       reveals.forEach((r) => r.classList.add("is-visible"));
@@ -601,43 +665,121 @@ if (typeof document !== "undefined") {
         entries.forEach((entry) => {
           if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
         });
-      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
       reveals.forEach((r) => io.observe(r));
     }
 
-    /* ----- Gentle parallax on the hero ornaments ----- */
+    /* ----- Particles: rising embers at night, falling marigold petals by day ----- */
+    function startParticles() {
+      if (reduceMotion) return;
+      const cv = $("#particles"), ctx = cv.getContext("2d");
+      let W = 0, H = 0, dpr = 1;
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr);
+        cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+      };
+      resize(); window.addEventListener("resize", resize);
+      const N = innerWidth < 600 ? 26 : 44;
+      const make = (fresh) => ({
+        x: Math.random() * W, y: fresh ? Math.random() * H : null,
+        r: (0.8 + Math.random() * 1.8) * dpr, s: (0.25 + Math.random() * 0.55) * dpr,
+        w: Math.random() * Math.PI * 2, ws: 0.004 + Math.random() * 0.01,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.03,
+        hue: Math.random() < 0.6 ? "#F7A21B" : "#F06A12", a: 0.4 + Math.random() * 0.5,
+      });
+      const ps = Array.from({ length: N }, () => make(true));
+      let running = true;
+      document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+      function frame() {
+        if (!running) return;
+        const night = document.body.dataset.sky !== "day";
+        ctx.clearRect(0, 0, W, H);
+        ps.forEach((p) => {
+          p.w += p.ws;
+          if (night) {
+            if (p.y === null) p.y = H + 10;
+            p.y -= p.s; p.x += Math.sin(p.w) * 0.35 * dpr;
+            if (p.y < -10) { Object.assign(p, make(false)); p.y = H + 10; }
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+            g.addColorStop(0, `rgba(255,214,140,${p.a})`); g.addColorStop(1, "rgba(255,140,40,0)");
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+          } else {
+            if (p.y === null) p.y = -10;
+            p.y += p.s * 1.4; p.x += Math.sin(p.w) * 0.6 * dpr; p.rot += p.vr;
+            if (p.y > H + 12) { Object.assign(p, make(false)); p.y = -12; }
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.globalAlpha = 0.75; ctx.fillStyle = p.hue;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r * 2.6, p.r * 1.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore(); ctx.globalAlpha = 1;
+          }
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ----- Gentle parallax on the garlands and lamp ----- */
     if (!reduceMotion) {
-      const layers = document.querySelectorAll(".parallax");
+      const g = $("#garlands"), lampBox = $(".hero__lamp");
       let ticking = false;
       window.addEventListener("scroll", () => {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
           const y = Math.min(window.scrollY, window.innerHeight * 1.2);
-          layers.forEach((l) => { l.style.transform = "translate3d(0," + (y * parseFloat(l.dataset.speed || 0.05)) + "px,0)"; });
+          g.style.transform = "translate3d(0," + (y * -0.12) + "px,0)";
+          if (lampBox) lampBox.style.transform = "translate3d(0," + (y * 0.08) + "px,0)";
           ticking = false;
         });
       }, { passive: true });
     }
 
-    /* ----- Opening the envelope ----- */
+    /* ----- Menu bar: hide links to hidden sections, show after the hero ----- */
+    const nav = $("#topnav");
+    nav.querySelectorAll(".topnav__links a").forEach((a) => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!target || target.hidden || !target.children.length) a.remove();
+    });
+    const hero = $("#top");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => nav.classList.toggle("is-shown", !e.isIntersecting && document.body.classList.contains("is-open")),
+        { threshold: 0.15 }).observe(hero);
+    }
+    const sectionLinks = [...nav.querySelectorAll(".topnav__links a")];
+    if ("IntersectionObserver" in window) {
+      const navIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          sectionLinks.forEach((l) => {
+            const on = l.getAttribute("href") === "#" + e.target.id;
+            l.classList.toggle("is-current", on);
+            if (on) { const bar = l.parentElement; bar.scrollTo({ left: l.offsetLeft - bar.clientWidth / 2 + l.offsetWidth / 2, behavior: "smooth" }); }
+          });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      sectionLinks.forEach((l) => { const t = document.querySelector(l.getAttribute("href")); if (t) navIo.observe(t); });
+    }
+
+    buildGarlands();
+
+    /* ----- Opening the envelope, then the lamp lights itself ----- */
     const opener = $("#opener"), seal = $("#seal"), site = $("#site");
     let opened = false;
     function openInvitation() {
       if (opened) return;
       opened = true;
-      if (musicWanted) musicWanted();   // must start inside the tap for phones to allow sound
+      if (startMusic) startMusic();   // must start inside the tap for phones to allow sound
       opener.classList.add("is-opening");
-      const finish = () => {
+      setTimeout(() => {
         opener.classList.add("is-gone");
         document.body.classList.remove("is-locked");
         site.removeAttribute("aria-hidden");
-        startPetals();
-        setTimeout(() => { opener.remove(); }, 900);
-        const firstHeading = $(".title-invite");
-        if (firstHeading) { firstHeading.setAttribute("tabindex", "-1"); firstHeading.focus({ preventScroll: true }); }
-      };
-      setTimeout(finish, reduceMotion ? 150 : 2100);
+        document.body.classList.add("is-open");
+        setTimeout(() => heroLamp && heroLamp.classList.add("is-lit"), reduceMotion ? 0 : 500);
+        startParticles();
+        setTimeout(() => opener.remove(), 1000);
+      }, reduceMotion ? 150 : 2100);
     }
     seal.addEventListener("click", openInvitation);
     $("#envelope").addEventListener("click", openInvitation);
