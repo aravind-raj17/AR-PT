@@ -122,7 +122,7 @@ const CONFIG = {
 
   /* ---------- Our story (section hidden while empty) ---------- */
   story: [
-    { date: "13 September 2026", title: "Our Engagement", text: "We exchanged rings at Sri Thontada Siddalingeshwara Samudaya Bhavana, Bengaluru." },
+    { date: "30 October 2026", title: "Our Engagement", text: "We exchanged rings at Sri Sai Party Hall, Bengaluru." },
     // { date: "September 2026", title: "Engagement", text: "A short line about the day." },
   ],
 
