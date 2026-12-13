@@ -328,8 +328,8 @@ body.is-open .hero__lamp .lamp-glow, .footer__lamp .lamp-glow { opacity: 1; anim
 .hero__lead { max-width: 21em; margin: 0 auto 6px; font-style: italic; font-weight: 300; font-size: 1.08rem; color: var(--ink-night-soft); }
 .names { margin: 0; font-weight: 400; line-height: 1; }
 .names__one, .names__two {
-  display: block; padding: .08em .15em; white-space: nowrap;
-  font: 400 clamp(2.8rem, 15vw, 7.2rem)/1.1 var(--f-script);
+  display: block; padding: .08em .3em; white-space: nowrap;
+  font: 400 clamp(2.6rem, 12.5vw, 7.2rem)/1.1 var(--f-script);
   background: linear-gradient(180deg, #FFF3CF 10%, #F1C66E 55%, #C88E32 95%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold);
   filter: drop-shadow(0 0 18px rgba(255, 190, 90, .3));

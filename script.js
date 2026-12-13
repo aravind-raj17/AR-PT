@@ -20,7 +20,7 @@ const CONFIG = {
   groom: {
     honorific: "Chi. Ry.",
     displayName: "Aravind Raj R",
-    firstName: "Aravind Raj",
+    firstName: "Aravind Raj R",
     degree: "B.C.A",
     profession: "Senior Analyst, Senoko Energy, Singapore",
     parents: "S/o Mr. M. Ramesh & Mrs. R. Saraswathi",
@@ -31,7 +31,7 @@ const CONFIG = {
   bride: {
     honorific: "Chi. Sou.",
     displayName: "Priya T",
-    firstName: "Priya",
+    firstName: "Priya T",
     degree: "B.E.",
     profession: "",
     parents: "D/o Mr. Thyagaraj N & Mrs. Kavitha T",
@@ -46,7 +46,7 @@ const CONFIG = {
   showHomeAddresses: false,
 
   /* ---------- Wording from the card ---------- */
-  blessing: "Sri Murugan Thunai",
+  blessing: "",                          // e.g. "Sri Murugan Thunai" (leave "" to hide)
   hosts: ["Mr. M. Ramesh & Mrs. R. Saraswathi", "Mr. Thyagaraj N & Mrs. Kavitha T"],   // shown under "Our Families"
   inviteText: "We cordially invite you, along with your family and friends, to grace the auspicious occasion of our beloved elder son's wedding with your gracious presence and blessings.",
   closingLine: "May this lamp keep glowing in our home, lit by your blessings.",
@@ -314,6 +314,7 @@ if (typeof document !== "undefined") {
       "groom.firstName": C.groom.firstName,
       "bride.firstName": C.bride.firstName,
     };
+    if (!C.blessing) document.querySelectorAll(".blessing").forEach((n) => { n.hidden = true; });
     document.querySelectorAll("[data-bind]").forEach((node) => {
       const value = binds[node.getAttribute("data-bind")];
       if (value) node.textContent = value;
@@ -737,7 +738,7 @@ if (typeof document !== "undefined") {
       };
 
       // Blessing
-      text("॥  " + (C.blessing || "") + "  ॥", 395, '30px "Cinzel", serif', "rgba(255,243,220,.78)", { spacing: 5 });
+      if (C.blessing) text("॥  " + C.blessing + "  ॥", 395, '30px "Cinzel", serif', "rgba(255,243,220,.78)", { spacing: 5 });
 
       // The lamp, lit, with its glow
       const glow = x.createRadialGradient(cx, 520, 10, cx, 520, 330);

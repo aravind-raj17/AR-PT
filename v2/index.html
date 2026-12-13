@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aravind Raj &amp; Priya · Wedding · 11 February 2027</title>
+  <title>Aravind Raj R &amp; Priya T · Wedding · 11 February 2027</title>
   <meta name="description" content="With the blessings of Shiva and Shakti, you are invited to the wedding of Aravind Raj R and Priya T, Thursday 11 February 2027, Padmavathi Kalyana Mantapa, Bengaluru.">
   <meta name="theme-color" content="#7A2E1F">
   <!-- Sharing preview (WhatsApp cannot run JavaScript, so these are not read from CONFIG) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aravind Raj &amp; Priya · Wedding Invitation">
+  <meta property="og:title" content="Aravind Raj R &amp; Priya T · Wedding Invitation">
   <meta property="og:description" content="Thursday 11 February 2027 · Padmavathi Kalyana Mantapa, Bengaluru.">
   <meta property="og:url" content="https://aravind-raj17.github.io/AR-PT/v2/">
-  <meta property="og:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-image-v2.jpg">
+  <meta property="og:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="is-locked">
   <noscript><p class="noscript">Please turn on JavaScript to view this invitation.</p></noscript>
@@ -64,7 +64,7 @@
         <div class="gatefold__inside">
           <div class="gatefold__kolam" id="insideKolam" aria-hidden="true"></div>
           <p class="gatefold__kicker">The wedding of</p>
-          <p class="gatefold__names"><span class="shiva-ink" data-bind="groom.firstName"></span><i>&amp;</i><span class="shakti-ink" data-bind="bride.firstName"></span></p>
+          <p class="gatefold__names"><span class="shiva-ink" data-bind="groom.displayName"></span><i>&amp;</i><span class="shakti-ink" data-bind="bride.displayName"></span></p>
           <p class="gatefold__date" data-bind="dotDate"></p>
         </div>
 
@@ -160,9 +160,9 @@
         <p class="blessing" data-bind="blessingLine"></p>
         <p class="hero__lead" data-bind="heroLine"></p>
         <h1 class="names">
-          <span class="names__one shiva-ink" data-bind="groom.firstName"></span>
+          <span class="names__one shiva-ink" data-bind="groom.displayName"></span>
           <span class="names__amp">&amp;</span>
-          <span class="names__two shakti-ink" data-bind="bride.firstName"></span>
+          <span class="names__two shakti-ink" data-bind="bride.displayName"></span>
         </h1>
         <p class="hero__date" data-bind="dotDate"></p>
         <p class="hero__place" data-bind="heroPlace"></p>
@@ -240,7 +240,7 @@
       <div class="footer__kolam" id="footerKolam" aria-hidden="true"></div>
       <svg class="footer__medallion" viewBox="0 0 120 120" aria-hidden="true"><use href="#medallion"/></svg>
       <p class="footer__closing" data-bind="closingLine"></p>
-      <p class="footer__couple"><span data-bind="groom.firstName"></span> <i>&amp;</i> <span data-bind="bride.firstName"></span></p>
+      <p class="footer__couple"><span data-bind="groom.displayName"></span> <i>&amp;</i> <span data-bind="bride.displayName"></span></p>
       <p class="footer__date" data-bind="dotDate"></p>
       <p class="footer__hashtag" data-bind="hashtag"></p>
       <p class="footer__actions"><button class="btn js-download-card" type="button">Download Invitation Card</button></p>
@@ -254,7 +254,7 @@
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next">&#8250;</button>
   </div>
 
-  <script src="vendor/qrcode.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="vendor/qrcode.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
