@@ -47,9 +47,8 @@ const CONFIG = {
 
   /* ---------- Wording from the card ---------- */
   blessing: "Sri Murugan Thunai",
-  hosts: "Mr. M. Ramesh & Mrs. R. Saraswathi",
+  hosts: ["Mr. M. Ramesh & Mrs. R. Saraswathi", "Mr. Thyagaraj N & Mrs. Kavitha T"],   // shown under "Our Families"
   inviteText: "We cordially invite you, along with your family and friends, to grace the auspicious occasion of our beloved elder son's wedding with your gracious presence and blessings.",
-  compliments: "R. Malathi & R. Karthick",
   closingLine: "May this lamp keep glowing in our home, lit by your blessings.",
   heroLine: "With the blessings of our elders, we invite you to celebrate the wedding of",
   heroPlace: "Thursday · Padmavathi Kalyana Mantapa · Bengaluru",
@@ -309,11 +308,10 @@ if (typeof document !== "undefined") {
         formatInZone(C.weddingStart, C.timeZone, { year: "numeric" }),
       heroLine: C.heroLine,
       heroPlace: C.heroPlace,
-      hostsLine: C.hosts,
+      hostsLine: [].concat(C.hosts).join("\n"),
       inviteText: C.inviteText,
       closingLine: C.closingLine,
       hashtag: C.hashtag,
-      compliments: C.compliments,
       "groom.firstName": C.groom.firstName,
       "bride.firstName": C.bride.firstName,
     };

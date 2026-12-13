@@ -440,7 +440,7 @@ body.is-open .scroll-cue { opacity: 1; }
 
 /* ----- Families ----- */
 .families__invite { max-width: 30em; margin: 0 auto 30px; font-style: italic; font-size: 1.15rem; line-height: 1.65; }
-.families__invite strong { display: block; margin-bottom: 4px; font: 600 1.05rem/1.4 var(--f-caps); font-style: normal; letter-spacing: .06em; color: var(--maroon); }
+.families__invite strong { display: block; white-space: pre-line; margin-bottom: 10px; font: 600 1.05rem/1.4 var(--f-caps); font-style: normal; letter-spacing: .06em; color: var(--maroon); }
 .families { display: grid; gap: 18px; max-width: 880px; margin: 0 auto; }
 .family { padding: 28px 22px; }
 .family__photo {
