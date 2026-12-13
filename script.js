@@ -43,7 +43,7 @@ const CONFIG = {
 
   /* Show the two family home addresses on the site? (true / false)
      They are on the printed card, but the website can be opened by anyone with the link. */
-  showHomeAddresses: true,
+  showHomeAddresses: false,
 
   /* ---------- Wording from the card ---------- */
   blessing: "Sri Murugan Thunai",
@@ -75,7 +75,6 @@ const CONFIG = {
   events: [
     {
       name: "Reception",
-      localName: "ಆರತಕ್ಷತೆ",
       chapter: "Chapter One · The Evening",
       line: "As the lamps are lit, come share an evening of music, food and laughter with us.",
       sky: "night",                        // night or dawn: the sky behind this event
@@ -89,7 +88,6 @@ const CONFIG = {
     },
     {
       name: "Muhurtham",
-      localName: "ಮುಹೂರ್ತ",
       chapter: "Chapter Two · The Dawn",
       line: "At first light, in the auspicious Kumba lagna, two families become one.",
       sky: "dawn",
@@ -119,6 +117,7 @@ const CONFIG = {
   /* ---------- Contacts for guests (section hidden while empty) ----------
      phone: with country code, e.g. "+91 98765 43210" */
   contacts: [
+    { name: "", role: "For any help or directions", phone: "+91 79753 45804", whatsapp: true },
     // { name: "Name", role: "Groom's family", phone: "+91 90000 00000", whatsapp: true },
   ],
 
@@ -420,7 +419,6 @@ if (typeof document !== "undefined") {
         icon,
         ev.chapter ? el("p", { class: "eyebrow", text: ev.chapter }) : null,
         el("h2", { class: "chapter__name", id: headingId, text: ev.name }),
-        ev.localName ? el("p", { class: "chapter__local", lang: "kn", text: ev.localName }) : null,
         ev.line ? el("p", { class: "chapter__line", text: ev.line }) : null,
         el("div", { class: "chapter__card" }, [
           el("dl", { class: "chapter__facts" }, [
@@ -567,7 +565,7 @@ if (typeof document !== "undefined") {
         target: "_blank", rel: "noopener", text: "RSVP on WhatsApp",
       }));
     }
-    if (!rsvpButtons.children.length) rsvpButtons.hidden = true;
+    if (!rsvpButtons.children.length) $("#rsvp").hidden = true;   // no RSVP link or number: hide the whole section
 
     /* ----- Contacts ----- */
     if (C.contacts.length) {
@@ -575,7 +573,7 @@ if (typeof document !== "undefined") {
       C.contacts.forEach((c) => {
         const digits = c.phone.replace(/[^\d+]/g, "");
         $("#contactsList").appendChild(el("article", { class: "contact" }, [
-          el("h3", { class: "contact__name", text: c.name }),
+          c.name ? el("h3", { class: "contact__name", text: c.name }) : null,
           c.role ? el("p", { class: "contact__role", text: c.role }) : null,
           el("p", { class: "contact__phone", text: c.phone }),
           el("div", { class: "btn-row btn-row--tight" }, [
@@ -628,6 +626,7 @@ if (typeof document !== "undefined") {
         $("#countdownBoxes").hidden = true;
         $("#countdownDone").hidden = false;
         $("#cd-title").textContent = "Two hearts, one lamp, one home";
+        $("#heroCountdown").textContent = "We're married!";
         if (timer) clearInterval(timer);
         return;
       }
@@ -635,9 +634,220 @@ if (typeof document !== "undefined") {
       $("#cdHours").textContent = pad(t.hours);
       $("#cdMinutes").textContent = pad(t.minutes);
       $("#cdSeconds").textContent = pad(t.seconds);
+      $("#heroCountdown").textContent = t.days + (t.days === 1 ? " day" : " days") + " · " + pad(t.hours) + " hrs · " +
+        pad(t.minutes) + " min · " + pad(t.seconds) + " sec to go";
     }
     tick();
     timer = setInterval(tick, 1000);
+
+    /* ----- Download Invitation Card: drawn fresh on the guest's phone ----- */
+    async function makeInvitationCard() {
+      const W = 1080, H = 1920;
+      const cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      const cx = W / 2;
+      const GOLD = ["#FFF3CF", "#F1C66E", "#C88E32"];
+
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('150px "Pinyon Script"', "Aravind Priya"),
+          document.fonts.load('40px "Cinzel"', "ABC"),
+          document.fonts.load('italic 40px "Cormorant Garamond"', "abc"),
+          document.fonts.load('600 40px "Cormorant Garamond"', "abc"),
+          document.fonts.load('40px "Cormorant Garamond"', "abc"),
+        ]).catch(() => {});
+      }
+
+      // Sky: deep night at the top, warming to dawn at the bottom
+      const sky = x.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#05071A"); sky.addColorStop(.45, "#121640");
+      sky.addColorStop(.78, "#2C1A4A"); sky.addColorStop(1, "#5A2A55");
+      x.fillStyle = sky; x.fillRect(0, 0, W, H);
+      const horizon = x.createRadialGradient(cx, H + 120, 40, cx, H + 120, 760);
+      horizon.addColorStop(0, "rgba(255,190,110,.55)"); horizon.addColorStop(1, "rgba(255,150,80,0)");
+      x.fillStyle = horizon; x.fillRect(0, 0, W, H);
+
+      // Stars
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 140; i++) {
+        const sx = rnd() * W, sy = rnd() * H * .72, r = rnd() * 1.8 + .4;
+        x.fillStyle = `rgba(255,246,221,${.25 + rnd() * .6})`;
+        x.beginPath(); x.arc(sx, sy, r, 0, Math.PI * 2); x.fill();
+      }
+
+      // Gold double frame
+      x.strokeStyle = "rgba(233,184,90,.85)"; x.lineWidth = 3; x.strokeRect(34, 34, W - 68, H - 68);
+      x.strokeStyle = "rgba(233,184,90,.45)"; x.lineWidth = 1.5; x.strokeRect(50, 50, W - 100, H - 100);
+      [[34, 34], [W - 34, 34], [34, H - 34], [W - 34, H - 34]].forEach(([px, py]) => {
+        x.save(); x.translate(px, py); x.rotate(Math.PI / 4);
+        x.fillStyle = "#E9B85A"; x.fillRect(-9, -9, 18, 18);
+        x.fillStyle = "#0B0E26"; x.fillRect(-4, -4, 8, 8);
+        x.restore();
+      });
+
+      // Thoranam of mango leaves and marigold strings
+      const top = 52;
+      x.fillStyle = "#6B4A16"; x.fillRect(52, top, W - 104, 5);
+      for (let lx = 66; lx < W - 60; lx += 30) {
+        const lg = x.createLinearGradient(lx, top, lx, top + 40);
+        lg.addColorStop(0, "#5B9C4C"); lg.addColorStop(1, "#2F6B3A");
+        x.fillStyle = lg; x.beginPath(); x.ellipse(lx, top + 18, 10, 22, 0, 0, Math.PI * 2); x.fill();
+      }
+      const strings = 13;
+      for (let i = 0; i < strings; i++) {
+        const gx = 92 + i * ((W - 184) / (strings - 1));
+        const edge = Math.abs(i - (strings - 1) / 2) / ((strings - 1) / 2);
+        const n = Math.round(3 + edge * 6);
+        x.strokeStyle = "rgba(255,220,150,.5)"; x.lineWidth = 1.2;
+        x.beginPath(); x.moveTo(gx, top + 30); x.lineTo(gx, top + 40 + n * 26); x.stroke();
+        for (let f = 0; f < n; f++) {
+          const fy = top + 52 + f * 26, yellow = i % 2 === 1;
+          const fg = x.createRadialGradient(gx, fy, 2, gx, fy, 14);
+          fg.addColorStop(0, yellow ? "#FFF1B8" : "#FFE08A");
+          fg.addColorStop(.35, yellow ? "#FFC300" : "#F48C06");
+          fg.addColorStop(1, yellow ? "#E59400" : "#D2550A");
+          x.fillStyle = fg; x.beginPath(); x.arc(gx, fy, 13.5, 0, Math.PI * 2); x.fill();
+          x.fillStyle = "rgba(120,40,0,.25)";
+          for (let k = 0; k < 10; k++) {
+            const a = k / 10 * Math.PI * 2;
+            x.beginPath(); x.arc(gx + Math.cos(a) * 9, fy + Math.sin(a) * 9, 1.6, 0, Math.PI * 2); x.fill();
+          }
+        }
+        const ly = top + 44 + n * 26;
+        x.save(); x.translate(gx, ly + 10); x.rotate(Math.PI / 4);
+        x.fillStyle = "#3F7A3A"; x.beginPath(); x.ellipse(0, 0, 6, 11, 0, 0, Math.PI * 2); x.fill();
+        x.restore();
+      }
+
+      // Text helpers
+      const goldFill = (y0, y1) => {
+        const g = x.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, GOLD[0]); g.addColorStop(.55, GOLD[1]); g.addColorStop(1, GOLD[2]);
+        return g;
+      };
+      const text = (str, y, font, fill, opts) => {
+        x.font = font; x.fillStyle = fill; x.textAlign = (opts && opts.align) || "center"; x.textBaseline = "alphabetic";
+        if (opts && opts.spacing && "letterSpacing" in x) x.letterSpacing = opts.spacing + "px";
+        x.fillText(str, (opts && opts.x) || cx, y);
+        if ("letterSpacing" in x) x.letterSpacing = "0px";
+      };
+      const glowText = (str, y, font, y0, y1) => {
+        x.save(); x.shadowColor = "rgba(255,190,90,.55)"; x.shadowBlur = 34;
+        text(str, y, font, goldFill(y0, y1)); x.restore();
+        text(str, y, font, goldFill(y0, y1));
+      };
+
+      // Blessing
+      text("॥  " + (C.blessing || "") + "  ॥", 395, '30px "Cinzel", serif', "rgba(255,243,220,.78)", { spacing: 5 });
+
+      // The lamp, lit, with its glow
+      const glow = x.createRadialGradient(cx, 520, 10, cx, 520, 330);
+      glow.addColorStop(0, "rgba(255,196,110,.55)"); glow.addColorStop(.45, "rgba(255,150,60,.16)"); glow.addColorStop(1, "rgba(255,150,60,0)");
+      x.fillStyle = glow; x.fillRect(0, 180, W, 700);
+      if (heroLamp) {
+        const svg = heroLamp.cloneNode(true);
+        svg.removeAttribute("class"); svg.removeAttribute("style");
+        svg.querySelectorAll(".ember").forEach((n) => n.remove());
+        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        svg.setAttribute("width", "200"); svg.setAttribute("height", "360");
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+        try {
+          const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+          x.drawImage(img, cx - 105, 430, 210, 378);
+        } catch (e) { /* lamp is decoration only */ }
+        URL.revokeObjectURL(url);
+      }
+
+      // Invitation line and names
+      text("With the blessings of our elders,", 890, 'italic 40px "Cormorant Garamond", serif', "rgba(255,243,220,.8)");
+      text("we invite you to celebrate the wedding of", 940, 'italic 40px "Cormorant Garamond", serif', "rgba(255,243,220,.8)");
+      glowText(C.groom.firstName, 1090, '150px "Pinyon Script", cursive', 970, 1110);
+      text("&", 1160, 'italic 300 64px "Cormorant Garamond", serif', "#E9B85A");
+      glowText(C.bride.firstName, 1300, '150px "Pinyon Script", cursive', 1180, 1320);
+
+      // Date flanked by diyas
+      const dateStr = binds.dotDate;
+      text(dateStr, 1415, '58px "Cinzel", serif', "#FFF3DC", { spacing: 10 });
+      x.font = '58px "Cinzel", serif';
+      const half = (x.measureText(dateStr).width + dateStr.length * 10) / 2;
+      [cx - half - 60, cx + half + 50].forEach((dx) => {
+        const bowl = x.createLinearGradient(0, 1392, 0, 1412);
+        bowl.addColorStop(0, "#C2622D"); bowl.addColorStop(1, "#7A3414");
+        x.fillStyle = bowl; x.beginPath(); x.ellipse(dx, 1396, 22, 14, 0, 0, Math.PI); x.fill();
+        const fl = x.createRadialGradient(dx, 1386, 1, dx, 1380, 26);
+        fl.addColorStop(0, "#FFF6C8"); fl.addColorStop(.4, "#FFC247"); fl.addColorStop(1, "rgba(255,122,26,0)");
+        x.fillStyle = fl; x.beginPath();
+        x.moveTo(dx, 1352); x.quadraticCurveTo(dx + 12, 1378, dx, 1394); x.quadraticCurveTo(dx - 12, 1378, dx, 1352); x.fill();
+      });
+
+      // Kolam divider
+      x.save(); x.translate(cx - 195, 1432); x.scale(1.5, 1.5);
+      x.strokeStyle = "#E9B85A"; x.lineWidth = 1.4; x.fillStyle = "#E9B85A";
+      [true, false].forEach((first) => {
+        x.beginPath(); x.moveTo(10, 20);
+        for (let i = 0; i < 6; i++) { const x0 = 10 + i * 40, up = (i % 2 === 0) === first; x.quadraticCurveTo(x0 + 20, up ? -4 : 44, x0 + 40, 20); }
+        x.stroke();
+      });
+      for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(30 + i * 40, 20, 2.6, 0, Math.PI * 2); x.fill(); }
+      [4, 256].forEach((ex) => { x.beginPath(); x.arc(ex, 20, 3, 0, Math.PI * 2); x.fill(); });
+      x.restore();
+
+      // The two events, side by side
+      const cols = C.events.slice(0, 2);
+      cols.forEach((ev, i) => {
+        const colX = cols.length === 1 ? cx : (i === 0 ? cx - 235 : cx + 235);
+        const iy = 1528;
+        if (ev.icon === "sun") {
+          const sg = x.createRadialGradient(colX, iy, 2, colX, iy, 22);
+          sg.addColorStop(0, "#FFF4C2"); sg.addColorStop(.6, "#FFB43C"); sg.addColorStop(1, "#F07A1A");
+          x.fillStyle = sg; x.beginPath(); x.arc(colX, iy, 20, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = "#F6A532"; x.lineWidth = 3; x.lineCap = "round";
+          for (let k = 0; k < 8; k++) {
+            const a = k / 8 * Math.PI * 2;
+            x.beginPath(); x.moveTo(colX + Math.cos(a) * 28, iy + Math.sin(a) * 28); x.lineTo(colX + Math.cos(a) * 38, iy + Math.sin(a) * 38); x.stroke();
+          }
+        } else {
+          const m = document.createElement("canvas"); m.width = m.height = 80;
+          const mx = m.getContext("2d");
+          mx.fillStyle = "#F6E2A9"; mx.beginPath(); mx.arc(40, 40, 26, 0, Math.PI * 2); mx.fill();
+          mx.globalCompositeOperation = "destination-out"; mx.beginPath(); mx.arc(54, 32, 23, 0, Math.PI * 2); mx.fill();
+          x.save(); x.shadowColor = "rgba(246,226,169,.6)"; x.shadowBlur = 24; x.drawImage(m, colX - 40, iy - 40); x.restore();
+        }
+        text(ev.name.toUpperCase(), 1614, '600 34px "Cinzel", serif', "#E9B85A", { x: colX, spacing: 6 });
+        text(formatInZone(ev.start, C.timeZone, { weekday: "long", day: "numeric", month: "short", year: "numeric" }),
+          1666, '38px "Cormorant Garamond", serif', "#FFF3DC", { x: colX });
+        text(ev.timeText, 1712, 'italic 38px "Cormorant Garamond", serif', "rgba(255,243,220,.85)", { x: colX });
+      });
+      if (cols.length === 2) { x.fillStyle = "rgba(233,184,90,.45)"; x.fillRect(cx - 1, 1500, 2, 236); }
+
+      // Venue and hosts
+      const venue = venueById(C, (C.events[0] || {}).venueId);
+      text(venue.name, 1788, '600 44px "Cormorant Garamond", serif', "#FFE7A8");
+      text(venue.address.replace(/,?\s*Karnataka.*$/, ""), 1830,
+        '30px "Cormorant Garamond", serif', "rgba(255,243,220,.75)");
+      return cv;
+    }
+
+    document.querySelectorAll(".js-download-card").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const label = btn.textContent;
+        btn.textContent = "Preparing your card…"; btn.setAttribute("aria-busy", "true");
+        try {
+          const cv = await makeInvitationCard();
+          const blob = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.92));
+          const name = "Aravind-Priya-Wedding-Invitation.jpg";
+          const a = el("a", { href: URL.createObjectURL(blob), download: name });
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+        } catch (e) {
+          alert("Sorry, the card could not be created on this device.");
+        } finally {
+          btn.textContent = label; btn.removeAttribute("aria-busy");
+        }
+      });
+    });
 
     /* ----- Music ----- */
     const musicBtn = $("#musicBtn"), audio = $("#bgMusic");
