@@ -116,7 +116,6 @@ const CONFIG = {
   /* ---------- Contacts for guests (section hidden while empty) ----------
      phone: with country code, e.g. "+91 98765 43210" */
   contacts: [
-    { name: "", role: "For any help or directions", phone: "+91 79753 45804", whatsapp: true },
     // { name: "Name", role: "Groom's family", phone: "+91 90000 00000", whatsapp: true },
   ],
 
