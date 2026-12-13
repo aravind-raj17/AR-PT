@@ -121,13 +121,7 @@ const CONFIG = {
 
   /* ---------- Our story (section hidden while empty) ---------- */
   story: [
-    { date: "July 2026", title: "A match, and a feeling", text: "Aravind was searching on Shaadi.com, hoping to find someone who felt right. Then he came across Priya's profile, and something just clicked. She matched his vibe in a way no one else had." },
-    { date: "July 2026", title: "Our families, first", text: "Before anything else, Aravind spoke to Priya's mother. Soon our families were talking to each other, the horoscopes were matched, and the stars agreed. With everyone's blessings, we finally started talking." },
-    { date: "29 July 2026", title: "The first hello", text: "Our first video call. It was a little nervous and full of smiles, and over far too soon. By the end of it, we both knew we wanted another one." },
-    { date: "23 August 2026", title: "The day we met", text: "We met in person for the first time. One look was enough. We liked each other right away, and our families were just as happy as we were. That was the day our story really began." },
-    { date: "30 October 2026", title: "Rings, and a promise", text: "Surrounded by family at Sri Sai Party Hall in Bengaluru, we exchanged rings and made it official." },
-    { date: "Today", title: "Miles apart, hearts together", text: "Now we're in a long-distance relationship, Singapore and Bengaluru, and somehow it has only brought us closer. We understand each other a little better every day." },
-    { date: "11 February 2027", title: "Forever, starting now", text: "And now we're heading towards our wedding, looking forward to a lifetime of surprises, happiness and smiles. Together." },
+    { date: "", title: "How it all began", text: "In July 2026, Aravind was searching on Shaadi.com, hoping to find someone who felt right, when he came across Priya's profile and something just clicked. She matched his vibe in a way no one else had. Before anything else, he spoke to Priya's mother. Soon our families were talking to each other, the horoscopes were matched, and the stars agreed. With everyone's blessings, we had our first video call on 29 July. It was a little nervous, full of smiles and over far too soon, and by the end of it we both knew we wanted another one. On 23 August, we met in person for the first time. One look was enough. We liked each other right away, and our families were just as happy as we were. On 30 October, surrounded by family at Sri Sai Party Hall in Bengaluru, we exchanged rings and made it official. Today we're in a long-distance relationship, Singapore and Bengaluru, and somehow it has only brought us closer. We understand each other a little better every day. And now we're heading towards our wedding on 11 February 2027, looking forward to a lifetime of surprises, happiness and smiles. Together." },
   ],
 
   /* ---------- Featured photo shown in "Our Story" (leave "" to hide) ---------- */
@@ -441,8 +435,8 @@ if (typeof document !== "undefined") {
     if (C.story.length) {
       $("#story").hidden = false;
       C.story.forEach((s) => $("#storyList").appendChild(el("li", { class: "timeline__item" }, [
-        el("p", { class: "timeline__date", text: s.date }),
-        el("h3", { class: "timeline__title", text: s.title }),
+        s.date ? el("p", { class: "timeline__date", text: s.date }) : null,
+        s.title ? el("h3", { class: "timeline__title", text: s.title }) : null,
         s.text ? el("p", { class: "timeline__text", text: s.text }) : null,
       ])));
     }
