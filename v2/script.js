@@ -1,0 +1,629 @@
+/* =====================================================================
+   WEDDING INVITATION · Aravind Raj & Priya  (v2: Shiva–Shakti design)
+   =====================================================================
+
+   ✏️  EDIT YOUR DETAILS HERE — everything guests see comes from CONFIG.
+   You do not need to touch anything below the line that says
+   "END OF CONFIG".
+
+   Rules when editing:
+   • Keep the quote marks "  " around text.
+   • Keep the comma at the end of each line.
+   • Times are written like "2027-02-11T07:30:00+05:30"
+     (year-month-day, then T, then 24-hour time, then +05:30 for India).
+   • Leave a value as "" (empty) to hide it from the site.
+   ===================================================================== */
+
+const CONFIG = {
+
+  /* ---------- The couple ---------- */
+  groom: {
+    honorific: "Chi. Ry.",
+    displayName: "Aravind Raj R",
+    firstName: "Aravind Raj",
+    degree: "B.C.A",
+    profession: "Senior Analyst, Senoko Energy, Singapore",
+    parents: "S/o Mr. M. Ramesh & Mrs. R. Saraswathi",
+    grandparents: "",
+    address: "",
+    parentsPhoto: "../assets/photos/groom-parents.jpg",   // shown in the family card (leave "" to hide)
+  },
+  bride: {
+    honorific: "Chi. Sou.",
+    displayName: "Priya T",
+    firstName: "Priya",
+    degree: "B.E.",
+    profession: "",
+    parents: "D/o Mr. Thyagaraj N & Mrs. Kavitha T",
+    grandparents: "",
+    address: "",
+    parentsPhoto: "../assets/photos/bride-parents.jpg",
+  },
+  initials: "A&P",                       // shown on the wax seal
+
+  /* Show the two family home addresses on the site? (true / false)
+     They are on the printed card, but the website can be opened by anyone with the link. */
+  showHomeAddresses: false,
+
+  /* ---------- Wording from the card ---------- */
+  blessing: "Sri Murugan Thunai",
+  hosts: ["Mr. M. Ramesh & Mrs. R. Saraswathi", "Mr. Thyagaraj N & Mrs. Kavitha T"],   // shown under "Our Families"
+  inviteText: "We cordially invite you, along with your family and friends, to grace the auspicious occasion of our beloved elder son's wedding with your gracious presence and blessings.",
+  closingLine: "With the blessings of Shiva and Shakti, and of all of you.",
+  heroLine: "Like Shiva and Shakti, two halves of one whole. With the blessings of our elders, we invite you to the wedding of",
+  heroPlace: "Thursday · Padmavathi Kalyana Mantapa · Bengaluru",
+  hashtag: "",                           // e.g. "#AravindWedsPriya"  (leave "" to hide)
+
+  /* ---------- Main wedding moment (used by the countdown) ---------- */
+  timeZone: "Asia/Kolkata",              // India Standard Time
+  weddingStart: "2027-02-11T07:30:00+05:30",
+
+  /* ---------- Venues ----------
+     mapsLink: paste the "Share" link from Google Maps for the exact pin.
+     If left "", the site searches Google Maps for name + address. */
+  venues: [
+    {
+      id: "padmavathi",
+      name: "Padmavathi Kalyana Mantapa",
+      address: "Rajarajeshwari Nagar, Mysuru Road, Bengaluru, Karnataka – 560098",
+      mapsLink: "",
+    },
+  ],
+
+  /* ---------- Events (one card each) ---------- */
+  events: [
+    {
+      name: "Reception",
+      chapter: "Chapter One · The Evening",
+      line: "An evening of music, food and laughter with our loved ones.",
+      sky: "night",                        // night or dawn: the sky behind this event
+      icon: "moon",                        // moon or sun
+      start: "2027-02-10T19:00:00+05:30",
+      end: "2027-02-10T22:00:00+05:30",   // end time is not on the card: used only for calendars
+      timeText: "7:00 p.m. onwards",
+      venueId: "padmavathi",
+      dressCode: "",                       // e.g. "Indian festive"  (leave "" to hide)
+      note: "",
+    },
+    {
+      name: "Muhurtham",
+      chapter: "Chapter Two · The Dawn",
+      line: "At first light, in the auspicious Kumba lagna, two families become one.",
+      sky: "dawn",
+      icon: "sun",
+      start: "2027-02-11T07:30:00+05:30",
+      end: "2027-02-11T09:00:00+05:30",
+      timeText: "7:30 a.m. to 9:00 a.m.",
+      venueId: "padmavathi",
+      dressCode: "",
+      note: "Lagna: Kumba",
+    },
+  ],
+
+  /* Shown between the night and dawn chapters */
+  interlude: "…and as the night gives way to dawn",
+
+  /* ---------- RSVP (no backend) ----------
+     googleForm: full link to your Google Form, or ""
+     whatsapp:   number with country code, digits only, e.g. "919876543210", or "" */
+  rsvp: {
+    googleForm: "",
+    whatsapp: "",
+    whatsappMessage: "Hello! We are happy to confirm our presence at Aravind Raj & Priya's wedding.",
+    note: "We look forward to celebrating with you.",
+  },
+
+  /* ---------- Contacts for guests (section hidden while empty) ----------
+     phone: with country code, e.g. "+91 98765 43210" */
+  contacts: [
+    // { name: "Name", role: "Groom's family", phone: "+91 90000 00000", whatsapp: true },
+  ],
+
+  /* ---------- Our story (section hidden while empty) ---------- */
+  story: [
+    { date: "30 October 2026", title: "Our Engagement", text: "We exchanged rings at Sri Sai Party Hall, Bengaluru." },
+    // { date: "September 2026", title: "Engagement", text: "A short line about the day." },
+  ],
+
+  /* ---------- Featured photo shown in "Our Story" (leave "" to hide) ---------- */
+  storyPhoto: "../assets/photos/couple-ring.jpg",
+
+  /* ---------- Photos (section hidden while empty) ----------
+     Put the files in assets/photos/ (JPG, about 1600px wide, under 400 KB each).
+     wide: true makes a photo fill the whole row (good for landscape photos). */
+  photos: [
+    { src: "../assets/photos/couple-garlands.jpg", alt: "Aravind and Priya exchanging garlands at the engagement", wide: true },
+    { src: "../assets/photos/couple-ring.jpg", alt: "Aravind placing the ring on Priya's finger" },
+    { src: "../assets/photos/couple-hands.jpg", alt: "Priya's hennaed hands in Aravind's" },
+    // { src: "../assets/photos/01.jpg", alt: "Aravind and Priya at the engagement" },
+  ],
+
+  /* ---------- Background music (button hidden while empty) ----------
+     Put an MP3 in assets/music/ and write its path, e.g. "../assets/music/song.mp3" */
+  music: "",
+
+  /* ---------- Q + A (section hidden while empty) ---------- */
+  faq: [
+    // { q: "Is there parking at the venue?", a: "Yes, ..." },
+  ],
+};
+
+/* ======================== END OF CONFIG ==============================
+   Nothing below needs editing.
+   ===================================================================== */
+
+
+/* ---------- Pure helpers (also used by the automated tests) ---------- */
+
+/** Time left until `targetMs`, measured from `nowMs`. Never negative. */
+function getCountdown(targetMs, nowMs) {
+  const diff = targetMs - nowMs;
+  if (!(diff > 0)) return { done: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  const total = Math.floor(diff / 1000);
+  return {
+    done: false,
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+}
+
+/** 2027-02-11T07:30:00+05:30 -> "20270211T020000Z" (UTC, for calendars). */
+function toUtcStamp(iso) {
+  return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+function venueById(config, id) {
+  return config.venues.find((v) => v.id === id) || config.venues[0];
+}
+
+function mapsQuery(venue) {
+  return venue.name + ", " + venue.address;
+}
+
+function directionsUrl(venue) {
+  return venue.mapsLink ||
+    "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(mapsQuery(venue));
+}
+
+function eventTitle(config, ev) {
+  return config.groom.firstName + " & " + config.bride.firstName + " · " + ev.name;
+}
+
+function eventDetails(config, ev) {
+  const venue = venueById(config, ev.venueId);
+  const parts = [
+    "Wedding of " + config.groom.displayName + " & " + config.bride.displayName + ".",
+    ev.timeText ? ev.name + ": " + ev.timeText + " (India time)." : "",
+    ev.note || "",
+    ev.dressCode ? "Dress code: " + ev.dressCode : "",
+    "Directions: " + directionsUrl(venue),
+  ];
+  return parts.filter(Boolean).join("\n");
+}
+
+function googleCalendarUrl(config, ev) {
+  const venue = venueById(config, ev.venueId);
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: eventTitle(config, ev),
+    dates: toUtcStamp(ev.start) + "/" + toUtcStamp(ev.end),
+    details: eventDetails(config, ev),
+    location: mapsQuery(venue),
+    ctz: config.timeZone,
+  });
+  return "https://calendar.google.com/calendar/render?" + params.toString();
+}
+
+function icsEscape(text) {
+  return String(text).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+}
+
+/** Fold long lines at 74 characters, as the calendar file format requires. */
+function icsFold(line) {
+  const out = [];
+  let rest = line;
+  while (rest.length > 74) { out.push(rest.slice(0, 74)); rest = " " + rest.slice(74); }
+  out.push(rest);
+  return out.join("\r\n");
+}
+
+function buildIcs(config, ev, nowMs) {
+  const venue = venueById(config, ev.venueId);
+  const stamp = toUtcStamp(new Date(nowMs).toISOString());
+  const uid = toUtcStamp(ev.start) + "-" + ev.name.toLowerCase().replace(/\W+/g, "-") + "@ar-pt-wedding";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//AR-PT//Wedding Invitation//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + uid,
+    "DTSTAMP:" + stamp,
+    "DTSTART:" + toUtcStamp(ev.start),
+    "DTEND:" + toUtcStamp(ev.end),
+    "SUMMARY:" + icsEscape(eventTitle(config, ev)),
+    "DESCRIPTION:" + icsEscape(eventDetails(config, ev)),
+    "LOCATION:" + icsEscape(mapsQuery(venue)),
+    "BEGIN:VALARM",
+    "TRIGGER:-PT3H",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:" + icsEscape(eventTitle(config, ev)),
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+
+/** Format a moment in a given time zone, e.g. "Thursday, 11 February 2027". */
+function formatInZone(iso, timeZone, options) {
+  return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone }, options)).format(new Date(iso));
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { CONFIG, getCountdown, toUtcStamp, googleCalendarUrl, buildIcs, directionsUrl, formatInZone };
+}
+
+
+/* ---------- Sikku kolam: one line weaving around a dot grid ---------- */
+
+/** Trace the kolam lines on an m×n dot grid. Mirrors are points between dots where the line turns back. */
+function sikku(m, n, mirrors) {
+  const W = 2 * m, H = 2 * n, mir = new Set((mirrors || []).map((p) => p.join(",")));
+  const seen = new Set(), edges = new Set(), loops = [];
+  const key = (x, y, dx, dy) => x + "," + y + "," + dx + "," + dy;
+  const edge = (a, b) => (a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]) ? a + "|" + b : b + "|" + a);
+  const turn = (x, y, dx, dy) => {
+    const wall = mir.has(x + "," + y);
+    if ((x === 0 && dx < 0) || (x === W && dx > 0) || (wall && x % 2 === 0)) dx = -dx;
+    if ((y === 0 && dy < 0) || (y === H && dy > 0) || (wall && y % 2 === 0)) dy = -dy;
+    return [dx, dy];
+  };
+  for (let sx = 0; sx <= W; sx++) for (let sy = 0; sy <= H; sy++) {
+    if ((sx + sy) % 2 === 0) continue;
+    for (const [ddx, ddy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      let [dx, dy] = turn(sx, sy, ddx, ddy);
+      if (seen.has(key(sx, sy, dx, dy))) continue;
+      const pts = []; let x = sx, y = sy;
+      while (!seen.has(key(x, y, dx, dy))) {
+        seen.add(key(x, y, dx, dy)); pts.push([x, y]);
+        x += dx; y += dy; [dx, dy] = turn(x, y, dx, dy);
+      }
+      if (pts.length > 2 && !edges.has(edge(pts[0], pts[1]))) {
+        pts.forEach((p, i) => edges.add(edge(p, pts[(i + 1) % pts.length])));
+        loops.push(pts);
+      }
+    }
+  }
+  return loops;
+}
+
+/** Mirrors with eight-fold symmetry, chosen by a seed, for a square grid. */
+function symmetricMirrors(m, seed, density) {
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const W = 2 * m, out = new Set();
+  for (let x = 1; x < W; x++) for (let y = 1; y < W; y++) {
+    if ((x + y) % 2 === 0 || x > W / 2 || y > x) continue;
+    if (rnd() < density) [[x, y], [y, x], [W - x, y], [W - y, x], [x, W - y], [y, W - x], [W - x, W - y], [W - y, W - x]]
+      .forEach((p) => out.add(p.join(",")));
+  }
+  return [...out].map((k) => k.split(",").map(Number));
+}
+
+if (typeof module !== "undefined") module.exports.sikku = sikku;
+
+/* ---------- Page behaviour (browser only) ---------- */
+
+if (typeof document !== "undefined") {
+  (function () {
+    "use strict";
+    const C = CONFIG;
+    const $ = (sel, root) => (root || document).querySelector(sel);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const nowParam = new URLSearchParams(location.search).get("now");
+    const timeShift = nowParam && !isNaN(Date.parse(nowParam)) ? Date.parse(nowParam) - Date.now() : 0;
+    const now = () => Date.now() + timeShift;
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => {
+        if (v === undefined || v === null || v === false) return;
+        if (k === "text") node.textContent = v;
+        else if (k === "class") node.className = v;
+        else node.setAttribute(k, v === true ? "" : v);
+      });
+      (children || []).forEach((c) => c && node.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+      return node;
+    }
+
+    /* ----- Kolam drawing ----- */
+    function kolam(m, n, mirrors, opts) {
+      const o = Object.assign({ unit: 24, rotate: 45, stroke: 2.4, dot: 2.8 }, opts);
+      const loops = sikku(m, n, mirrors), W = 2 * m, H = 2 * n, S = o.unit / 2;
+      const mirSet = new Set((mirrors || []).map((q) => q.join(",")));
+      const turning = (p) => p[0] === 0 || p[1] === 0 || p[0] === W || p[1] === H || mirSet.has(p.join(","));
+      const svg = document.createElementNS(SVGNS, "svg");
+      const w = W * S, h = H * S, pad = o.unit;
+      const side = o.rotate ? (w + h) / Math.SQRT2 + 2 * pad : 0;
+      svg.setAttribute("viewBox", o.rotate ? `${-side / 2} ${-side / 2} ${side} ${side}` : `${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`);
+      svg.setAttribute("class", "kolam");
+      const g = document.createElementNS(SVGNS, "g");
+      if (o.rotate) g.setAttribute("transform", `rotate(${o.rotate}) translate(${-w / 2} ${-h / 2})`);
+      svg.appendChild(g);
+      for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) {
+        const c = document.createElementNS(SVGNS, "circle");
+        c.setAttribute("cx", (2 * i + 1) * S); c.setAttribute("cy", (2 * j + 1) * S); c.setAttribute("r", o.dot);
+        c.setAttribute("class", "kolam__dot");
+        c.style.setProperty("--d", ((i + j) * 0.05).toFixed(2) + "s");
+        g.appendChild(c);
+      }
+      loops.forEach((pts, li) => {
+        let d = "";
+        pts.forEach((A, i) => {
+          const B = pts[(i + 1) % pts.length];
+          const D = A[0] % 2 ? [A[0], B[1]] : [B[0], A[1]];
+          const v = [B[0] - A[0], B[1] - A[1]];
+          const tan = (P) => {
+            const wgt = turning(P) ? 1 : 0.12;
+            let t = [-(P[1] - D[1]), P[0] - D[0]];
+            if (t[0] * v[0] + t[1] * v[1] < 0) t = [-t[0], -t[1]];
+            const mix = [t[0] * wgt + v[0] / Math.SQRT2 * (1 - wgt), t[1] * wgt + v[1] / Math.SQRT2 * (1 - wgt)];
+            const len = Math.hypot(mix[0], mix[1]); return [mix[0] / len, mix[1] / len];
+          };
+          const L = 0.62, tA = tan(A), tB = tan(B);
+          const f = (p) => (p[0] * S).toFixed(1) + " " + (p[1] * S).toFixed(1);
+          if (i === 0) d = "M" + f(A);
+          d += " C" + f([A[0] + tA[0] * L, A[1] + tA[1] * L]) + " " + f([B[0] - tB[0] * L, B[1] - tB[1] * L]) + " " + f(B);
+        });
+        const path = document.createElementNS(SVGNS, "path");
+        path.setAttribute("d", d + "Z");
+        path.setAttribute("pathLength", "1");
+        path.setAttribute("class", "kolam__line");
+        path.setAttribute("stroke-width", o.stroke);
+        path.style.setProperty("--d", (0.6 + li * 0.18).toFixed(2) + "s");
+        g.appendChild(path);
+      });
+      return svg;
+    }
+    $("#floorKolam").appendChild(kolam(7, 7, symmetricMirrors(7, 7919, 0.3), { unit: 30, stroke: 2.6, dot: 3 }));
+    $("#insideKolam").appendChild(kolam(3, 3, [], { unit: 22, stroke: 1.6, dot: 2.2 }));
+    $("#heroKolam").appendChild(kolam(5, 5, symmetricMirrors(5, 104729, 0.4), { unit: 40, stroke: 2, dot: 3.4 }));
+    $("#footerKolam").appendChild(kolam(5, 5, symmetricMirrors(5, 3 * 104729, 0.4), { unit: 40, stroke: 2.2, dot: 3.4 }));
+    document.querySelectorAll(".strip").forEach((s) => s.appendChild(kolam(9, 1, [], { unit: 22, rotate: 0, stroke: 1.6, dot: 2.4 })));
+
+    /* ----- Text slots ----- */
+    const binds = {
+      blessingLine: C.blessing ? "॥ " + C.blessing + " ॥" : "",
+      initials: C.initials,
+      dotDate: formatInZone(C.weddingStart, C.timeZone, { day: "2-digit" }) + " · " +
+        formatInZone(C.weddingStart, C.timeZone, { month: "2-digit" }) + " · " +
+        formatInZone(C.weddingStart, C.timeZone, { year: "numeric" }),
+      heroLine: C.heroLine, heroPlace: C.heroPlace,
+      hostsLine: [].concat(C.hosts).join("\n"), inviteText: C.inviteText,
+      closingLine: C.closingLine, hashtag: C.hashtag,
+      "groom.firstName": C.groom.firstName, "bride.firstName": C.bride.firstName,
+    };
+    document.querySelectorAll("[data-bind]").forEach((node) => {
+      const value = binds[node.getAttribute("data-bind")];
+      if (value) node.textContent = value; else node.hidden = true;
+    });
+
+    /* ----- Story + photos + lightbox ----- */
+    if (C.storyPhoto) {
+      $("#story").hidden = false; $("#storyPhoto").hidden = false;
+      $("#storyPhoto img").src = C.storyPhoto; $("#storyPhoto img").alt = C.groom.firstName + " and " + C.bride.firstName;
+    }
+    if (C.story.length) {
+      $("#story").hidden = false;
+      C.story.forEach((s) => $("#storyList").appendChild(el("li", { class: "timeline__item" }, [
+        el("p", { class: "timeline__date", text: s.date }),
+        el("h3", { class: "timeline__title", text: s.title }),
+        s.text ? el("p", { class: "timeline__text", text: s.text }) : null,
+      ])));
+    }
+    const lbItems = []; let lbIndex = 0, lastFocus = null;
+    const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCaption");
+    const lbRender = () => { const it = lbItems[lbIndex]; lbImg.src = it.src; lbImg.alt = it.alt || ""; lbCap.textContent = it.alt || ""; };
+    const lbOpen = (items, i) => {
+      lbItems.length = 0; items.forEach((x) => lbItems.push(x)); lbIndex = i;
+      $("#lbPrev").hidden = $("#lbNext").hidden = lbItems.length < 2;
+      lbRender(); lastFocus = document.activeElement; lb.hidden = false;
+      document.body.classList.add("is-locked"); $("#lbClose").focus();
+    };
+    const lbClose = () => { lb.hidden = true; lbImg.src = "data:,"; document.body.classList.remove("is-locked"); if (lastFocus) lastFocus.focus(); };
+    const lbStep = (d) => { lbIndex = (lbIndex + d + lbItems.length) % lbItems.length; lbRender(); };
+    $("#lbClose").addEventListener("click", lbClose);
+    $("#lbPrev").addEventListener("click", () => lbStep(-1));
+    $("#lbNext").addEventListener("click", () => lbStep(1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lbClose(); });
+    document.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") lbClose();
+      if (e.key === "ArrowLeft" && lbItems.length > 1) lbStep(-1);
+      if (e.key === "ArrowRight" && lbItems.length > 1) lbStep(1);
+    });
+    let touchX = null;
+    lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (touchX === null || lbItems.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); touchX = null;
+    });
+    if (C.photos.length) {
+      $("#gallery").hidden = false;
+      C.photos.forEach((p, i) => {
+        const b = el("button", { class: "gallery__item" + (p.wide ? " gallery__item--wide" : ""), type: "button", "aria-label": "Open photo: " + (p.alt || i + 1) },
+          [el("img", { src: p.src, alt: p.alt || "", loading: "lazy", decoding: "async" })]);
+        b.addEventListener("click", () => lbOpen(C.photos.map((x) => ({ src: x.src, alt: x.alt })), i));
+        $("#galleryGrid").appendChild(b);
+      });
+    }
+
+    /* ----- Events ----- */
+    const icons = {
+      moon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32) scale(1.3)"><circle r="20" fill="#F3E3B0" mask="url(#mMoon)"/></g></svg>',
+      sun: '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F7DE9A" stroke-width="2.6" stroke-linecap="round"><path d="M32 3v8M32 53v8M3 32h8M53 32h8M11.5 11.5l5.6 5.6M46.9 46.9l5.6 5.6M11.5 52.5l5.6-5.6M46.9 17.1l5.6-5.6"/></g><circle cx="32" cy="32" r="14" fill="#F7DE9A"/></svg>',
+    };
+    C.events.forEach((ev) => {
+      const venue = venueById(C, ev.venueId);
+      const theme = ev.sky === "dawn" ? "shakti" : "shiva";
+      const ics = el("button", { class: "btn btn--ghost btn--small", type: "button", text: "Apple / Outlook" });
+      ics.addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([buildIcs(C, ev, Date.now())], { type: "text/calendar;charset=utf-8" }));
+        const a = el("a", { href: url, download: ev.name.toLowerCase().replace(/\W+/g, "-") + "-aravind-priya.ics" });
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      });
+      const icon = el("div", { class: "event__icon" }); icon.innerHTML = icons[ev.icon] || icons.moon;
+      const corner = () => { const k = el("div", { class: "event__corner", "aria-hidden": "true" }); k.appendChild(kolam(2, 2, [], { unit: 16, stroke: 1.4, dot: 1.8 })); return k; };
+      $("#eventsList").appendChild(el("article", { class: "event event--" + theme }, [
+        corner(), corner(),
+        icon,
+        ev.chapter ? el("p", { class: "event__chapter", text: ev.chapter }) : null,
+        el("h3", { class: "event__name", text: ev.name }),
+        ev.line ? el("p", { class: "event__line", text: ev.line }) : null,
+        el("dl", { class: "event__facts" }, [
+          el("div", {}, [el("dt", { text: "Date" }), el("dd", { text: formatInZone(ev.start, C.timeZone, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) })]),
+          el("div", {}, [el("dt", { text: "Time" }), el("dd", { text: ev.timeText + " (IST)" })]),
+          ev.note ? el("div", {}, [el("dt", { text: "Lagna" }), el("dd", { text: ev.note.replace(/^Lagna:\s*/i, "") })]) : null,
+          el("div", {}, [el("dt", { text: "Venue" }), el("dd", { text: venue.name })]),
+          ev.dressCode ? el("div", {}, [el("dt", { text: "Dress" }), el("dd", { text: ev.dressCode })]) : null,
+        ]),
+        el("div", { class: "btn-row" }, [
+          el("a", { class: "btn btn--small", href: googleCalendarUrl(C, ev), target: "_blank", rel: "noopener", text: "Google Calendar" }), ics,
+        ]),
+      ]));
+    });
+
+    /* ----- Families ----- */
+    [{ p: C.groom, side: "The Groom", t: "shiva" }, { p: C.bride, side: "The Bride", t: "shakti" }].forEach(({ p, side, t }) => {
+      $("#familiesList").appendChild(el("article", { class: "family family--" + t }, [
+        p.parentsPhoto ? el("figure", { class: "family__photo" }, [el("img", { src: p.parentsPhoto, alt: (p.parents || "").replace(/^[SD]\/o\s*/i, ""), loading: "lazy", decoding: "async" })]) : null,
+        el("p", { class: "family__side", text: side }),
+        el("h3", { class: "family__name", text: p.displayName }),
+        el("p", { class: "family__meta", text: [p.honorific, p.degree].filter(Boolean).join(" · ") }),
+        p.profession ? el("p", { class: "family__role", text: p.profession }) : null,
+        p.parents ? el("p", { class: "family__parents", text: p.parents }) : null,
+        p.grandparents ? el("p", { class: "family__grand", text: p.grandparents }) : null,
+        C.showHomeAddresses && p.address ? el("p", { class: "family__address", text: p.address }) : null,
+      ]));
+    });
+
+    /* ----- Venue ----- */
+    C.venues.forEach((v) => {
+      $("#venuesList").appendChild(el("article", { class: "venue" }, [
+        el("h3", { class: "venue__name", text: v.name }),
+        el("p", { class: "venue__address", text: v.address }),
+        el("div", { class: "map" }, [el("iframe", { title: "Map showing " + v.name, src: "https://maps.google.com/maps?q=" + encodeURIComponent(mapsQuery(v)) + "&z=15&output=embed", loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", allowfullscreen: true })]),
+        el("a", { class: "btn btn--big", href: directionsUrl(v), target: "_blank", rel: "noopener" }, [el("span", { "aria-hidden": "true", text: "➤ " }), "Get Directions"]),
+      ]));
+    });
+
+    /* ----- Q + A ----- */
+    if (C.faq.length) {
+      $("#faq").hidden = false;
+      C.faq.forEach((it) => $("#faqList").appendChild(el("details", { class: "faq__item" }, [el("summary", { text: it.q }), el("p", { text: it.a })])));
+    }
+
+    /* ----- Countdown ----- */
+    const target = Date.parse(C.weddingStart), pad = (n) => String(n).padStart(2, "0");
+    $("#countdownWhen").textContent = formatInZone(C.weddingStart, C.timeZone, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+      " · " + formatInZone(C.weddingStart, C.timeZone, { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase() + " India time";
+    try {
+      const gz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const off = (z) => new Intl.DateTimeFormat("en-US", { timeZone: z, timeZoneName: "longOffset" }).formatToParts(new Date(target)).find((p) => p.type === "timeZoneName").value;
+      if (gz && off(gz) !== off(C.timeZone)) {
+        $("#countdownLocal").textContent = "That is " + formatInZone(C.weddingStart, gz, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true }) + " where you are (" + gz.replace(/_/g, " ") + ").";
+      }
+    } catch (e) { /* skip */ }
+    if (!$("#countdownLocal").textContent) $("#countdownLocal").hidden = true;
+    let timer = null;
+    function tick() {
+      const t = getCountdown(target, now());
+      if (t.done) {
+        $("#countdownBoxes").hidden = true; $("#countdownDone").hidden = false;
+        $("#cd-title").textContent = "Shiva and Shakti, now one";
+        $("#heroCountdown").textContent = "We're married!";
+        if (timer) clearInterval(timer); return;
+      }
+      $("#cdDays").textContent = t.days; $("#cdHours").textContent = pad(t.hours);
+      $("#cdMinutes").textContent = pad(t.minutes); $("#cdSeconds").textContent = pad(t.seconds);
+      $("#heroCountdown").textContent = t.days + (t.days === 1 ? " day" : " days") + " · " + pad(t.hours) + " hrs · " + pad(t.minutes) + " min · " + pad(t.seconds) + " sec to go";
+    }
+    tick(); timer = setInterval(tick, 1000);
+
+    /* ----- Reveal on scroll (also draws the kolams inside) ----- */
+    const reveals = document.querySelectorAll(".reveal, .hero, .footer");
+    if (reduceMotion || !("IntersectionObserver" in window)) reveals.forEach((r) => r.classList.add("is-visible"));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
+      reveals.forEach((r) => { if (!r.classList.contains("hero")) io.observe(r); });
+    }
+
+    /* ----- Menu bar ----- */
+    const nav = $("#topnav");
+    nav.querySelectorAll(".topnav__links a").forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (!t || t.hidden) a.remove(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => nav.classList.toggle("is-shown", !e.isIntersecting && document.body.classList.contains("is-open")), { threshold: 0.15 }).observe($("#top"));
+      const links = [...nav.querySelectorAll(".topnav__links a")];
+      const nio = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => {
+          const on = l.getAttribute("href") === "#" + e.target.id; l.classList.toggle("is-current", on);
+          if (on) { const bar = l.parentElement; bar.scrollTo({ left: l.offsetLeft - bar.clientWidth / 2 + l.offsetWidth / 2, behavior: "smooth" }); }
+        });
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      links.forEach((l) => { const t = document.querySelector(l.getAttribute("href")); if (t) nio.observe(t); });
+    }
+
+    /* ----- Falling jasmine and rose petals ----- */
+    function startPetals() {
+      if (reduceMotion) return;
+      const cv = $("#petals"), ctx = cv.getContext("2d");
+      let W = 0, H = 0, dpr = 1;
+      const resize = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; };
+      resize(); addEventListener("resize", resize);
+      const make = (fresh) => ({ x: Math.random() * W, y: fresh ? Math.random() * H : -20, r: (3 + Math.random() * 3) * dpr, s: (0.35 + Math.random() * 0.5) * dpr,
+        w: Math.random() * 6, ws: 0.01 + Math.random() * 0.015, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.04, jas: Math.random() < 0.6 });
+      const ps = Array.from({ length: innerWidth < 600 ? 16 : 26 }, () => make(true));
+      let run = true;
+      document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) requestAnimationFrame(frame); });
+      function frame() {
+        if (!run) return;
+        ctx.clearRect(0, 0, W, H);
+        ps.forEach((p) => {
+          p.w += p.ws; p.y += p.s; p.x += Math.sin(p.w) * 0.6 * dpr; p.rot += p.vr;
+          if (p.y > H + 20) Object.assign(p, make(false));
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = 0.85;
+          ctx.fillStyle = p.jas ? "#FFFDF6" : "#C8283E";
+          ctx.shadowColor = "rgba(0,0,0,.15)"; ctx.shadowBlur = 3 * dpr;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.6, p.r, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ----- Opening: the seal parts, Shiva and Shakti open the doors ----- */
+    const opener = $("#opener"), site = $("#site"); let opened = false;
+    requestAnimationFrame(() => opener.classList.add("is-visible"));
+    function openInvitation() {
+      if (opened) return; opened = true;
+      opener.classList.add("is-opening");
+      setTimeout(() => {
+        opener.classList.add("is-gone");
+        document.body.classList.remove("is-locked"); document.body.classList.add("is-open");
+        site.removeAttribute("aria-hidden");
+        $("#top").classList.add("is-visible");
+        startPetals();
+        setTimeout(() => opener.remove(), 1000);
+      }, reduceMotion ? 150 : 3000);
+    }
+    $("#seal").addEventListener("click", openInvitation);
+    $("#gatefold").addEventListener("click", openInvitation);
+    setTimeout(() => $("#seal").focus({ preventScroll: true }), 300);
+  })();
+}
