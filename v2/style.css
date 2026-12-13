@@ -332,3 +332,16 @@ body.is-open .hero__content > :nth-child(8) { transition-delay: 1.9s; }
   .reveal, .hero__content > * { opacity: 1; transform: none; }
   .kolam__line { stroke-dashoffset: 0; } .kolam__dot { opacity: 1; }
 }
+
+/* ---------- Music button ---------- */
+.music {
+  position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid var(--gold); color: var(--gold-light);
+  background: linear-gradient(90deg, var(--shiva) 50%, var(--shakti) 50%);
+  box-shadow: 0 8px 20px -8px rgba(40, 20, 10, .55);
+}
+.music svg { width: 22px; height: 22px; grid-area: 1 / 1; }
+.music__on { display: none; }
+.music.is-playing .music__on { display: block; animation: breathe 1.6s ease-in-out infinite; }
+.music.is-playing .music__off { display: none; }

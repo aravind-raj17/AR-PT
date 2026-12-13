@@ -145,7 +145,9 @@ const CONFIG = {
 
   /* ---------- Background music (button hidden while empty) ----------
      Put an MP3 in assets/music/ and write its path, e.g. "../assets/music/song.mp3" */
-  music: "",
+  // "Sri Nilotpala Nayike", Muthuswami Dikshitar's kriti to Goddess Nilotpalamba (Parvati, Shiva's consort at Tiruvarur),
+  // played on the veena by L. Ramakrishnan. CC0 public domain (Wikimedia Commons). Starts when the guest opens the card.
+  music: "../assets/music/sri-nilotpala-nayike-veena.mp3",
 
   /* ---------- Q + A (section hidden while empty) ---------- */
   faq: [
@@ -857,11 +859,32 @@ if (typeof document !== "undefined") {
       });
     });
 
+    /* ----- Music: starts softly when the card is opened, button to pause ----- */
+    const musicBtn = $("#musicBtn"), audio = $("#bgMusic");
+    let startMusic = null;
+    if (C.music) {
+      audio.src = C.music; musicBtn.hidden = false;
+      const setState = (playing) => {
+        musicBtn.classList.toggle("is-playing", playing);
+        musicBtn.setAttribute("aria-pressed", String(playing));
+        musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+      };
+      const play = () => {
+        audio.volume = 0;
+        const p = audio.play();
+        let v = 0; const fade = setInterval(() => { v = Math.min(0.8, v + 0.04); audio.volume = v; if (v >= 0.8) clearInterval(fade); }, 120);
+        return (p || Promise.resolve()).then(() => setState(true)).catch(() => { clearInterval(fade); setState(false); });
+      };
+      musicBtn.addEventListener("click", () => { if (audio.paused) play(); else { audio.pause(); setState(false); } });
+      startMusic = play;
+    }
+
     /* ----- Opening: the seal parts, Shiva and Shakti open the doors ----- */
     const opener = $("#opener"), site = $("#site"); let opened = false;
     requestAnimationFrame(() => opener.classList.add("is-visible"));
     function openInvitation() {
       if (opened) return; opened = true;
+      if (startMusic) startMusic();   // must start inside the tap so phones allow sound
       opener.classList.add("is-opening");
       setTimeout(() => {
         opener.classList.add("is-gone");
