@@ -607,6 +607,158 @@ if (typeof document !== "undefined") {
       requestAnimationFrame(frame);
     }
 
+    /* ----- Download Invitation Card: drawn fresh on the guest's phone ----- */
+    const svgImage = (svg, w, h) => new Promise((res, rej) => {
+      svg.setAttribute("xmlns", SVGNS); svg.setAttribute("width", w); svg.setAttribute("height", h);
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = (e) => { URL.revokeObjectURL(url); rej(e); };
+      img.src = url;
+    });
+    // A kolam as a plain, fully drawn picture (no page CSS, no animation)
+    const kolamImage = (m, n, mirrors, opts, color, w, h) => {
+      const svg = kolam(m, n, mirrors, opts);
+      svg.querySelectorAll("path").forEach((p) => { p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-linecap", "round"); p.removeAttribute("class"); p.removeAttribute("style"); });
+      svg.querySelectorAll("circle").forEach((c) => { c.setAttribute("fill", color); c.removeAttribute("class"); c.removeAttribute("style"); });
+      return svgImage(svg, w, h);
+    };
+    const medallionImage = (size) => {
+      const svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("viewBox", "0 0 120 120");
+      svg.appendChild(document.querySelector("defs").cloneNode(true));
+      const use = document.createElementNS(SVGNS, "use"); use.setAttribute("href", "#medallion");
+      svg.appendChild(use);
+      return svgImage(svg, size, size);
+    };
+
+    async function makeInvitationCard() {
+      const W = 1080, H = 1920, cx = W / 2;
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      const SHIVA = "#1F3460", SHAKTI = "#A3122A", GOLD = "#D4A24C", INK = "#2B1E1A", SOFT = "#6A5848";
+
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('130px "Great Vibes"', "Aravind Priya"),
+          document.fonts.load('40px "Cinzel"', "ABC"), document.fonts.load('600 40px "Cinzel"', "ABC"),
+          document.fonts.load('40px "Cormorant Garamond"', "abc"), document.fonts.load('italic 40px "Cormorant Garamond"', "abc"),
+          document.fonts.load('600 40px "Cormorant Garamond"', "abc"),
+        ]).catch(() => {});
+      }
+      const text = (str, y, font, fill, o) => {
+        o = o || {};
+        x.font = font; x.fillStyle = fill; x.textAlign = o.align || "center"; x.textBaseline = "alphabetic";
+        if ("letterSpacing" in x) x.letterSpacing = (o.spacing || 0) + "px";
+        x.fillText(str, o.x == null ? cx : o.x, y, o.max || W - 200);
+        if ("letterSpacing" in x) x.letterSpacing = "0px";
+      };
+      const round = (rx, ry, rw, rh, r) => { x.beginPath(); x.moveTo(rx + r, ry); x.arcTo(rx + rw, ry, rx + rw, ry + rh, r); x.arcTo(rx + rw, ry + rh, rx, ry + rh, r); x.arcTo(rx, ry + rh, rx, ry, r); x.arcTo(rx, ry, rx + rw, ry, r); x.closePath(); };
+
+      // Paper, with Shiva's blue and Shakti's red ribbons down the sides
+      const paper = x.createRadialGradient(cx, 760, 80, cx, 900, 1200);
+      paper.addColorStop(0, "#FFFDF8"); paper.addColorStop(1, "#F3E7D2");
+      x.fillStyle = paper; x.fillRect(0, 0, W, H);
+      const ribbon = (rx, c0, c1) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(rx, 0, 30, H); };
+      ribbon(0, "#2E4A80", "#14213F"); ribbon(W - 30, "#C8283E", "#7E0C20");
+      x.fillStyle = GOLD; x.fillRect(30, 0, 4, H); x.fillRect(W - 34, 0, 4, H);
+      x.strokeStyle = "rgba(212,162,76,.9)"; x.lineWidth = 2.5; x.strokeRect(62, 40, W - 124, H - 80);
+      x.strokeStyle = "rgba(212,162,76,.45)"; x.lineWidth = 1.2; x.strokeRect(74, 52, W - 148, H - 104);
+
+      // A large kolam, very faint, behind the names
+      try {
+        const big = await kolamImage(5, 5, symmetricMirrors(5, 104729, 0.4), { unit: 40, stroke: 2, dot: 3.4 }, "#7A2E1F", 900, 900);
+        x.save(); x.globalAlpha = .08; x.drawImage(big, cx - 450, 270); x.restore();
+      } catch (e) { /* decoration only */ }
+
+      // Medallion and blessing
+      try { const med = await medallionImage(150); x.save(); x.shadowColor = "rgba(120,60,20,.35)"; x.shadowBlur = 24; x.shadowOffsetY = 8; x.drawImage(med, cx - 75, 86); x.restore(); } catch (e) { /* decoration only */ }
+      if (C.blessing) text("॥  " + C.blessing + "  ॥", 300, '28px "Cinzel", serif', SOFT, { spacing: 5 });
+      text("With the blessings of our elders, we invite you", 360, 'italic 36px "Cormorant Garamond", serif', SOFT);
+      text("to the wedding of", 404, 'italic 36px "Cormorant Garamond", serif', SOFT);
+
+      // The couple and their parents
+      const person = (p, y, color, label) => {
+        text(p.firstName, y, '132px "Great Vibes", cursive', color);
+        text([p.degree, p.profession].filter(Boolean).join(" · "), y + 80, '600 30px "Cormorant Garamond", serif', INK);
+        if (p.parents) text(p.parents.replace(/^S\/o\s*/i, "Son of ").replace(/^D\/o\s*/i, "Daughter of "), y + 124, 'italic 33px "Cormorant Garamond", serif', SOFT);
+      };
+      person(C.groom, 540, SHIVA);
+      text("&", 740, 'italic 300 64px "Cormorant Garamond", serif', GOLD);
+      person(C.bride, 884, SHAKTI);
+
+      // Kolam strip divider
+      try { const strip = await kolamImage(9, 1, [], { unit: 22, rotate: 0, stroke: 1.6, dot: 2.4 }, SHAKTI, 440, 88); x.drawImage(strip, cx - 220, 1026); } catch (e) { /* decoration only */ }
+
+      // The two events: Shiva's blue for the evening, Shakti's red for the dawn
+      const evs = C.events.slice(0, 2), panelW = evs.length === 1 ? 600 : 440, gap = 40, top = 1120, ph = 340;
+      evs.forEach((ev, i) => {
+        const px = evs.length === 1 ? cx - panelW / 2 : (i === 0 ? cx - gap / 2 - panelW : cx + gap / 2), mid = px + panelW / 2;
+        const night = ev.icon !== "sun";
+        const g = x.createLinearGradient(0, top, 0, top + ph);
+        g.addColorStop(0, night ? "#2E4A80" : "#C8283E"); g.addColorStop(1, night ? "#14213F" : "#7E0C20");
+        x.save(); x.shadowColor = "rgba(60,30,10,.3)"; x.shadowBlur = 26; x.shadowOffsetY = 10;
+        round(px, top, panelW, ph, 26); x.fillStyle = g; x.fill(); x.restore();
+        round(px, top, panelW, ph, 26); x.strokeStyle = GOLD; x.lineWidth = 2; x.stroke();
+        round(px + 10, top + 10, panelW - 20, ph - 20, 18); x.strokeStyle = "rgba(243,212,138,.4)"; x.lineWidth = 1; x.stroke();
+        const iy = top + 58;
+        if (night) {
+          const m = document.createElement("canvas"); m.width = m.height = 60;
+          const mc = m.getContext("2d");
+          mc.fillStyle = "#F3E3B0"; mc.beginPath(); mc.arc(30, 30, 22, 0, Math.PI * 2); mc.fill();
+          mc.globalCompositeOperation = "destination-out"; mc.beginPath(); mc.arc(41, 22, 19, 0, Math.PI * 2); mc.fill();
+          x.drawImage(m, mid - 30, iy - 30);
+        } else {
+          x.fillStyle = "#F3D48A"; x.beginPath(); x.arc(mid, iy, 15, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = "#F3D48A"; x.lineWidth = 3; x.lineCap = "round";
+          for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; x.beginPath(); x.moveTo(mid + Math.cos(a) * 22, iy + Math.sin(a) * 22); x.lineTo(mid + Math.cos(a) * 31, iy + Math.sin(a) * 31); x.stroke(); }
+        }
+        const mx = panelW - 50;
+        text(ev.name.toUpperCase(), top + 140, '600 36px "Cinzel", serif', "#F3D48A", { x: mid, spacing: 6, max: mx });
+        text(formatInZone(ev.start, C.timeZone, { weekday: "long" }), top + 192, '34px "Cormorant Garamond", serif', "#FFF4E4", { x: mid, max: mx });
+        text(formatInZone(ev.start, C.timeZone, { day: "numeric", month: "long", year: "numeric" }), top + 234, '600 34px "Cormorant Garamond", serif', "#FFF4E4", { x: mid, max: mx });
+        text(ev.timeText, top + 278, 'italic 32px "Cormorant Garamond", serif', "rgba(255,244,228,.88)", { x: mid, max: mx });
+        if (ev.note) text(ev.note, top + 318, '22px "Cinzel", serif', "rgba(243,212,138,.85)", { x: mid, spacing: 3, max: mx });
+      });
+
+      // Venue, with a QR code that opens directions in Google Maps
+      const venue = venueById(C, (C.events[0] || {}).venueId), hasQr = !!window.qrcode;
+      const vx = hasQr ? 112 : cx, vAlign = hasQr ? "left" : "center", vMax = hasQr ? 580 : W - 200;
+      const addr = venue.address.split(/,\s*/), cut = Math.ceil(addr.length / 2);
+      text("VENUE", 1556, '24px "Cinzel", serif', SHAKTI, { x: vx, align: vAlign, spacing: 8, max: vMax });
+      text(venue.name, 1610, '600 42px "Cormorant Garamond", serif', SHIVA, { x: vx, align: vAlign, max: vMax });
+      text(addr.slice(0, cut).join(", ") + ",", 1656, '31px "Cormorant Garamond", serif', INK, { x: vx, align: vAlign, max: vMax });
+      text(addr.slice(cut).join(", "), 1696, '31px "Cormorant Garamond", serif', INK, { x: vx, align: vAlign, max: vMax });
+      if (hasQr) {
+        const qr = window.qrcode(0, "M"); qr.addData(directionsUrl(venue)); qr.make();
+        const n = qr.getModuleCount(), size = 230, cell = size / n, qx = W - 112 - size, qy = 1520;
+        x.fillStyle = "#FFFFFF"; round(qx - 14, qy - 14, size + 28, size + 28, 14); x.fill();
+        x.strokeStyle = GOLD; x.lineWidth = 2; x.stroke();
+        x.fillStyle = SHIVA;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(qx + c * cell, qy + r * cell, cell + .5, cell + .5);
+        text("Scan for directions", qy + size + 54, 'italic 27px "Cormorant Garamond", serif', SOFT, { x: qx + size / 2 });
+      }
+      return cv;
+    }
+
+    document.querySelectorAll(".js-download-card").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const label = btn.textContent;
+        btn.textContent = "Preparing your card…"; btn.setAttribute("aria-busy", "true");
+        try {
+          const cv = await makeInvitationCard();
+          const blob = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.92));
+          const a = el("a", { href: URL.createObjectURL(blob), download: "Aravind-Priya-Wedding-Invitation.jpg" });
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+        } catch (e) {
+          alert("Sorry, the card could not be created on this device.");
+        } finally {
+          btn.textContent = label; btn.removeAttribute("aria-busy");
+        }
+      });
+    });
+
     /* ----- Opening: the seal parts, Shiva and Shakti open the doors ----- */
     const opener = $("#opener"), site = $("#site"); let opened = false;
     requestAnimationFrame(() => opener.classList.add("is-visible"));

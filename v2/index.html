@@ -11,7 +11,7 @@
   <meta property="og:title" content="Aravind Raj &amp; Priya · Wedding Invitation">
   <meta property="og:description" content="Thursday 11 February 2027 · Padmavathi Kalyana Mantapa, Bengaluru.">
   <meta property="og:url" content="https://aravind-raj17.github.io/AR-PT/v2/">
-  <meta property="og:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-image.jpg">
+  <meta property="og:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-image-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -167,6 +167,7 @@
         <p class="hero__date" data-bind="dotDate"></p>
         <p class="hero__place" data-bind="heroPlace"></p>
         <p class="hero__countdown" id="heroCountdown"></p>
+        <p class="hero__actions"><button class="btn js-download-card" type="button">Download Invitation Card</button></p>
       </div>
     </header>
 
@@ -242,6 +243,7 @@
       <p class="footer__couple"><span data-bind="groom.firstName"></span> <i>&amp;</i> <span data-bind="bride.firstName"></span></p>
       <p class="footer__date" data-bind="dotDate"></p>
       <p class="footer__hashtag" data-bind="hashtag"></p>
+      <p class="footer__actions"><button class="btn js-download-card" type="button">Download Invitation Card</button></p>
     </footer>
   </main>
 
@@ -252,6 +254,7 @@
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next">&#8250;</button>
   </div>
 
+  <script src="vendor/qrcode.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

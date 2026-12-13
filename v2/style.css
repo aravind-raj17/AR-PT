@@ -173,6 +173,8 @@ body.is-open .hero__content > :nth-child(4) { transition-delay: .9s; }
 body.is-open .hero__content > :nth-child(5) { transition-delay: 1.3s; }
 body.is-open .hero__content > :nth-child(6) { transition-delay: 1.5s; }
 body.is-open .hero__content > :nth-child(7) { transition-delay: 1.7s; }
+body.is-open .hero__content > :nth-child(8) { transition-delay: 1.9s; }
+.hero__actions, .footer__actions { margin: 22px 0 0; }
 .hero__medallion { width: 104px; height: 104px; margin: 0 auto 14px; filter: drop-shadow(0 8px 18px rgba(120, 60, 20, .35)); }
 .blessing { margin: 0 0 18px; font: 400 .76rem/1 var(--f-caps); letter-spacing: .2em; color: var(--ink-soft); }
 .hero__lead { max-width: 24em; margin: 0 auto 6px; font-style: italic; font-size: 1.12rem; color: var(--ink-soft); }
