@@ -673,13 +673,12 @@ if (typeof document !== "undefined") {
 
       // Medallion and blessing
       try { const med = await medallionImage(150); x.save(); x.shadowColor = "rgba(120,60,20,.35)"; x.shadowBlur = 24; x.shadowOffsetY = 8; x.drawImage(med, cx - 75, 86); x.restore(); } catch (e) { /* decoration only */ }
-      if (C.blessing) text("॥  " + C.blessing + "  ॥", 300, '28px "Cinzel", serif', SOFT, { spacing: 5 });
-      text("With the blessings of our elders, we invite you", 360, 'italic 36px "Cormorant Garamond", serif', SOFT);
-      text("to the wedding of", 404, 'italic 36px "Cormorant Garamond", serif', SOFT);
+      text("With the blessings of our elders, we invite you", 330, 'italic 36px "Cormorant Garamond", serif', SOFT);
+      text("to the wedding of", 374, 'italic 36px "Cormorant Garamond", serif', SOFT);
 
       // The couple and their parents
       const person = (p, y, color, label) => {
-        text(p.firstName, y, '132px "Great Vibes", cursive', color);
+        text(p.displayName, y, '132px "Great Vibes", cursive', color);
         text([p.degree, p.profession].filter(Boolean).join(" · "), y + 80, '600 30px "Cormorant Garamond", serif', INK);
         if (p.parents) text(p.parents.replace(/^S\/o\s*/i, "Son of ").replace(/^D\/o\s*/i, "Daughter of "), y + 124, 'italic 33px "Cormorant Garamond", serif', SOFT);
       };
