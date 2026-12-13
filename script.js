@@ -24,8 +24,8 @@ const CONFIG = {
     degree: "B.C.A",
     profession: "Senior Analyst, Senoko Energy, Singapore",
     parents: "S/o Mr. M. Ramesh & Mrs. R. Saraswathi",
-    grandparents: "G/S/o Late Mr. N. Mani & Mrs. Kuppammal and Late Mr. M. R. Balakrishnan & Mrs. Gandhimathiammal",
-    address: "No. 113, J.R. Green Park Layout, Anekal Main Road, Chandapura, Bengaluru",
+    grandparents: "",
+    address: "",
     parentsPhoto: "assets/photos/groom-parents.jpg",   // shown in the family card (leave "" to hide)
   },
   bride: {
@@ -36,7 +36,7 @@ const CONFIG = {
     profession: "",
     parents: "D/o Mr. Thyagaraj N & Mrs. Kavitha T",
     grandparents: "",
-    address: "No. 310, B.T.M. 6th Stage, 1st Block, B.D.A. Layout, Arekere, Bengaluru",
+    address: "",
     parentsPhoto: "assets/photos/bride-parents.jpg",
   },
   initials: "A&P",                       // shown on the wax seal
