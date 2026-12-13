@@ -26,6 +26,7 @@ const CONFIG = {
     parents: "S/o Mr. M. Ramesh & Mrs. R. Saraswathi",
     grandparents: "G/S/o Late Mr. N. Mani & Mrs. Kuppammal and Late Mr. M. R. Balakrishnan & Mrs. Gandhimathiammal",
     address: "No. 113, J.R. Green Park Layout, Anekal Main Road, Chandapura, Bengaluru",
+    parentsPhoto: "assets/photos/groom-parents.jpg",   // shown in the family card (leave "" to hide)
   },
   bride: {
     honorific: "Chi. Sou.",
@@ -36,6 +37,7 @@ const CONFIG = {
     parents: "D/o Mr. Thyagaraj N & Mrs. Kavitha T",
     grandparents: "",
     address: "No. 310, B.T.M. 6th Stage, 1st Block, B.D.A. Layout, Arekere, Bengaluru",
+    parentsPhoto: "assets/photos/bride-parents.jpg",
   },
   initials: "A&P",                       // shown on the wax seal
 
@@ -122,15 +124,20 @@ const CONFIG = {
 
   /* ---------- Our story (section hidden while empty) ---------- */
   story: [
+    { date: "13 September 2026", title: "Our Engagement", text: "We exchanged rings at Sri Thontada Siddalingeshwara Samudaya Bhavana, Bengaluru." },
     // { date: "September 2026", title: "Engagement", text: "A short line about the day." },
   ],
 
   /* ---------- Featured photo shown in "Our Story" (leave "" to hide) ---------- */
-  storyPhoto: "",                        // e.g. "assets/photos/engagement-01.jpg"
+  storyPhoto: "assets/photos/couple-ring.jpg",
 
   /* ---------- Photos (section hidden while empty) ----------
-     Put the files in assets/photos/ (JPG, about 1600px wide, under 400 KB each). */
+     Put the files in assets/photos/ (JPG, about 1600px wide, under 400 KB each).
+     wide: true makes a photo fill the whole row (good for landscape photos). */
   photos: [
+    { src: "assets/photos/couple-garlands.jpg", alt: "Aravind and Priya exchanging garlands at the engagement", wide: true },
+    { src: "assets/photos/couple-ring.jpg", alt: "Aravind placing the ring on Priya's finger" },
+    { src: "assets/photos/couple-hands.jpg", alt: "Priya's hennaed hands in Aravind's" },
     // { src: "assets/photos/01.jpg", alt: "Aravind and Priya at the engagement" },
   ],
 
@@ -436,6 +443,9 @@ if (typeof document !== "undefined") {
     const families = $("#familiesList");
     [{ p: C.groom, side: "The Groom" }, { p: C.bride, side: "The Bride" }].forEach(({ p, side }) => {
       families.appendChild(el("article", { class: "family" }, [
+        p.parentsPhoto ? el("figure", { class: "family__photo" }, [
+          el("img", { src: p.parentsPhoto, alt: (p.parents || "Parents").replace(/^[SD]\/o\s*/i, ""), loading: "lazy", decoding: "async" }),
+        ]) : null,
         el("p", { class: "family__side", text: side }),
         el("h3", { class: "family__name", text: p.displayName }),
         el("p", { class: "family__meta", text: [p.honorific, p.degree].filter(Boolean).join(" · ") }),
@@ -527,7 +537,7 @@ if (typeof document !== "undefined") {
     if (C.photos.length) {
       $("#gallery").hidden = false;
       C.photos.forEach((p, i) => {
-        const btn = el("button", { class: "gallery__item", type: "button", "aria-label": "Open photo: " + (p.alt || i + 1) }, [
+        const btn = el("button", { class: "gallery__item" + (p.wide ? " gallery__item--wide" : ""), type: "button", "aria-label": "Open photo: " + (p.alt || i + 1) }, [
           el("img", { src: p.src, alt: p.alt || "", loading: "lazy", decoding: "async" }),
         ]);
         btn.addEventListener("click", () => showLightbox(C.photos.map((x) => ({ src: x.src, alt: x.alt, caption: x.alt })), i));
