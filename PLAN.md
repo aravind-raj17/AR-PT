@@ -1,36 +1,34 @@
-# Design plan (draft, awaiting approval)
+# Design notes
 
-## Details read from the cards
-- Blessing: Sri Murugan Thunai (English card) / Sri Muneeswaran Thunai (Tamil card)
-- Groom: Chi. Ry. Aravind Raj R, B.C.A (Senior Analyst, Senoko Energy, Singapore)
-- Groom's parents: Mr. M. Ramesh & Mrs. R. Saraswathi, Chandapura, Bengaluru
-- Grandparents: Late Mr. N. Mani & Mrs. Kuppammal; Late Mr. M. R. Balakrishnan & Mrs. Gandhimathiammal
-- Bride: Chi. Sou. Priya T, B.E
-- Bride's parents: Mr. Thyagaraj N & Mrs. Kavitha T, Arekere, Bengaluru
-- Reception: Wed 10 Feb 2027, 7:00 PM onwards
-- Muhurtham: Thu 11 Feb 2027, 7:30 to 9:00 AM (Asia/Kolkata)
-- Venue: Padmavathi Kalyana Mantapa, Rajarajeshwari Nagar, Mysuru Road, Bengaluru 560098
-- Compliments: R. Malathi & R. Karthick
-- Kural 45: அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை பண்பும் பயனும் அது
+The design follows the printed English + Kannada wedding card.
 
-## Palette (from the Gold & White engagement card)
+## Palette
 | Role | Hex |
 |---|---|
-| Ivory paper | #FBF8F1 |
-| Marigold gold (headings) | #E3962B |
-| Deep gold foil | #B98532 |
-| Leaf green | #3E5B3A |
-| Blush pink | #F1C9CF |
-| Ink | #4A3B2A |
+| Paper | #FFFDFB |
+| Magenta (headings, names) | #D0157A |
+| Deep magenta | #9C0E5B |
+| Blush (alternate sections) | #FCEFF5 |
+| Line-art ink | #241B20 |
 
 ## Fonts (Google Fonts)
-- Names: Pinyon Script
-- Display caps: Cinzel Decorative / Cinzel
-- Body: Cormorant Garamond
-- Tamil: Noto Serif Tamil
+- Great Vibes: couple names (the card's calligraphy)
+- Cinzel / Cinzel Decorative: "Wedding Invitation", parents' names, labels
+- Cormorant Garamond: body text and italics
+- Noto Serif Kannada: Kannada text
+
+## Ornaments
+Lord Murugan, the corner swirls, the peacock corners, the handshake, the wedding chairs and the couple were cut from the printed card (assets/img).
 
 ## Section order
-Opening (sealed envelope) → Hero → Countdown → Events → Venue & map → Families & blessing → Gallery (optional) → RSVP → Contact → Footer
-
-## Opening animation
-Ivory envelope with a gold "A&P" wax seal. Tapping the seal cracks it, the flap lifts, the card slides up and fades into the site, and jasmine petals begin falling.
+1. Opening: a sealed envelope with an "A&P" wax seal, tapped to open
+2. Hero: the card itself
+3. Countdown to the Muhurtham (Asia/Kolkata)
+4. Families
+5. Events: Reception, Muhurtham
+6. Venue map and directions
+7. Our story and photos (hidden until filled in)
+8. Kannada invitation, as printed
+9. RSVP
+10. Contacts (hidden until filled in)
+11. Footer

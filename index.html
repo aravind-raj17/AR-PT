@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aravind Raj &amp; Priya · Wedding Invitation · 11 February 2027</title>
+  <meta name="description" content="With the blessings of Sri Murugan, you are cordially invited to the wedding of Aravind Raj R and Priya T on Thursday 11 February 2027 at Padmavathi Kalyana Mantapa, Bengaluru.">
+  <meta name="theme-color" content="#FFFDFB">
+
+  <!--
+    SHARING PREVIEW (WhatsApp, Facebook, LinkedIn, X).
+    WhatsApp cannot run JavaScript, so these tags are NOT read from CONFIG.
+    If you change the site address or the date, update the lines below too.
+    The image address must be the full https:// link.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aravind Raj &amp; Priya">
+  <meta property="og:title" content="Aravind Raj &amp; Priya · Wedding Invitation">
+  <meta property="og:description" content="Thursday 11 February 2027 · Padmavathi Kalyana Mantapa, Bengaluru. We request your gracious presence and blessings.">
+  <meta property="og:url" content="https://aravind-raj17.github.io/AR-PT/">
+  <meta property="og:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wedding invitation of Aravind Raj and Priya, 11 February 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aravind Raj &amp; Priya · Wedding Invitation">
+  <meta name="twitter:description" content="Thursday 11 February 2027 · Padmavathi Kalyana Mantapa, Bengaluru.">
+  <meta name="twitter:image" content="https://aravind-raj17.github.io/AR-PT/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Kannada:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <noscript>
+    <p class="noscript">Please turn on JavaScript to view this invitation, or see the
+      <a href="assets/img/invitation-card.jpg">printed invitation card</a>.</p>
+  </noscript>
+
+  <!-- ===== 1. OPENING SCREEN: sealed envelope ===== -->
+  <div class="opener" id="opener">
+    <div class="opener__inner">
+      <p class="opener__blessing" data-bind="blessingLine"></p>
+      <p class="opener__kicker">You are invited</p>
+      <div class="envelope" id="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__letter">
+          <img src="assets/img/murugan.png" alt="" width="86" height="98">
+          <span class="envelope__names" data-bind="couplePair"></span>
+          <span class="envelope__date" data-bind="shortDate"></span>
+        </div>
+        <div class="envelope__pocket"></div>
+        <div class="envelope__flap"></div>
+        <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+          <span class="seal__half seal__half--l"></span>
+          <span class="seal__half seal__half--r"></span>
+          <span class="seal__text" data-bind="initials"></span>
+        </button>
+      </div>
+      <p class="opener__hint">Tap the seal to open</p>
+    </div>
+  </div>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <button class="music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false" hidden>
+    <svg class="music__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <svg class="music__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <main id="site" aria-hidden="true">
+
+    <!-- ===== 2. HERO ===== -->
+    <header class="hero" id="top">
+      <div class="frame">
+        <img class="corner corner--tl" src="assets/img/corner-tl.png" alt="" width="204" height="252">
+        <img class="corner corner--tr" src="assets/img/corner-tl.png" alt="" width="204" height="252">
+        <img class="corner corner--bl" src="assets/img/corner-bl.png" alt="" width="381" height="307">
+        <img class="corner corner--br" src="assets/img/corner-bl.png" alt="" width="381" height="307">
+
+        <div class="hero__content">
+          <p class="blessing" data-bind="blessingLine"></p>
+          <img class="hero__deity parallax" data-speed="0.06" src="assets/img/murugan.png" alt="Lord Murugan" width="258" height="294">
+          <h1 class="title-invite shimmer">Wedding Invitation</h1>
+          <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21">
+
+          <p class="hosts" data-bind="hostsLine"></p>
+          <p class="invite-text" data-bind="inviteText"></p>
+
+          <div class="couple">
+            <p class="couple__line">
+              <span class="couple__honorific" data-bind="groom.honorific"></span>
+              <span class="couple__name" data-bind="groom.displayName"></span><span class="couple__degree" data-bind="groom.degree"></span>
+            </p>
+            <img class="couple__hands" src="assets/img/handshake.png" alt="" width="175" height="90">
+            <p class="couple__line">
+              <span class="couple__honorific" data-bind="bride.honorific"></span>
+              <span class="couple__name" data-bind="bride.displayName"></span><span class="couple__degree" data-bind="bride.degree"></span>
+            </p>
+          </div>
+
+          <p class="hero__date" data-bind="longDate"></p>
+          <p class="hero__venue" data-bind="mainVenueLine"></p>
+          <a class="lang-pill" href="#kannada" lang="kn">ಕನ್ನಡದಲ್ಲಿ ಓದಿ</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#countdown" aria-label="Scroll down"><span></span></a>
+    </header>
+
+    <!-- ===== 3. COUNTDOWN ===== -->
+    <section class="section section--blush reveal" id="countdown" aria-labelledby="cd-title">
+      <h2 class="section__title" id="cd-title">Counting down to the Muhurtham</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div class="countdown" id="countdownBoxes" role="timer" aria-live="off">
+        <div class="countdown__unit"><span class="countdown__num" id="cdDays">--</span><span class="countdown__label">Days</span></div>
+        <div class="countdown__unit"><span class="countdown__num" id="cdHours">--</span><span class="countdown__label">Hours</span></div>
+        <div class="countdown__unit"><span class="countdown__num" id="cdMinutes">--</span><span class="countdown__label">Minutes</span></div>
+        <div class="countdown__unit"><span class="countdown__num" id="cdSeconds">--</span><span class="countdown__label">Seconds</span></div>
+      </div>
+      <p class="countdown__married" id="countdownDone" hidden>We're married!</p>
+      <p class="countdown__when" id="countdownWhen"></p>
+      <p class="countdown__local" id="countdownLocal"></p>
+    </section>
+
+    <!-- ===== Families ===== -->
+    <section class="section reveal" id="families" aria-labelledby="fam-title">
+      <h2 class="section__title" id="fam-title">With the Blessings of Our Families</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div class="families" id="familiesList"></div>
+    </section>
+
+    <!-- ===== 4. EVENTS ===== -->
+    <section class="section section--blush reveal" id="events" aria-labelledby="ev-title">
+      <h2 class="section__title" id="ev-title">The Celebrations</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div class="events" id="eventsList"></div>
+    </section>
+
+    <!-- ===== 5. VENUE ===== -->
+    <section class="section reveal" id="venue" aria-labelledby="venue-title">
+      <h2 class="section__title" id="venue-title">The Venue</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div id="venuesList"></div>
+    </section>
+
+    <!-- ===== 6. OUR STORY / GALLERY (shown only when filled in CONFIG) ===== -->
+    <section class="section section--blush reveal" id="story" aria-labelledby="story-title" hidden>
+      <h2 class="section__title" id="story-title">Our Story</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <ol class="timeline" id="storyList"></ol>
+    </section>
+
+    <section class="section reveal" id="gallery" aria-labelledby="gal-title" hidden>
+      <h2 class="section__title" id="gal-title">Moments</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <!-- ===== Kannada invitation, as printed on the card ===== -->
+    <section class="section section--blush reveal" id="kannada" aria-labelledby="kn-title">
+      <h2 class="section__title section__title--kn" id="kn-title" lang="kn">ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <article class="kn-card" id="kannadaCard" lang="kn"></article>
+      <button class="btn btn--ghost" type="button" id="viewCardBtn">View the printed invitation card</button>
+    </section>
+
+    <!-- ===== 7. RSVP ===== -->
+    <section class="section reveal" id="rsvp" aria-labelledby="rsvp-title">
+      <h2 class="section__title" id="rsvp-title">Awaiting Your Gracious Presence</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <p class="rsvp__hosts" data-bind="hostsName"></p>
+      <p class="rsvp__note" id="rsvpNote"></p>
+      <div class="btn-row" id="rsvpButtons"></div>
+    </section>
+
+    <!-- ===== 8. CONTACT (shown only when filled in CONFIG) ===== -->
+    <section class="section section--blush reveal" id="contact" aria-labelledby="contact-title" hidden>
+      <h2 class="section__title" id="contact-title">For Any Help</h2>
+      <img class="divider" src="assets/img/divider.png" alt="" width="420" height="21" loading="lazy">
+      <div class="contacts" id="contactsList"></div>
+    </section>
+
+    <!-- ===== 9. FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer__peacocks" aria-hidden="true">
+        <img src="assets/img/corner-bl.png" alt="" width="381" height="307" loading="lazy">
+        <img src="assets/img/corner-bl.png" alt="" width="381" height="307" loading="lazy">
+      </div>
+      <p class="footer__closing" data-bind="closingLine"></p>
+      <p class="footer__couple" data-bind="couplePair"></p>
+      <p class="footer__date" data-bind="shortDate"></p>
+      <p class="footer__hashtag" data-bind="hashtag"></p>
+      <p class="footer__compliments"><em>With best compliments from</em><br><span data-bind="compliments"></span></p>
+    </footer>
+  </main>
+
+  <!-- Lightbox for the printed card and gallery photos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="data:," alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
